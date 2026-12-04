@@ -1,0 +1,55 @@
+{
+  "fixture": "toba-ef-ids-sintetico",
+  "version": 1,
+  "origen": "sintetico: objetos, filas e identificadores inventados para probar la formula de ids html; no contiene datos de ningun sistema real",
+  "formularios": [
+    {
+      "objeto": "940001",
+      "prefijo": "form",
+      "efs": [
+        {"fila": "501", "identificador": "usuario", "orden": 1},
+        {"fila": "502", "identificador": "clave", "orden": 2},
+        {"fila": "503", "identificador": "datosusuario", "orden": 3}
+      ]
+    },
+    {
+      "objeto": "940002",
+      "prefijo": "form",
+      "efs": [
+        {"fila": "601", "identificador": "_datosusuario", "orden": 1},
+        {"fila": "602", "identificador": "usuario", "orden": 2}
+      ]
+    }
+  ],
+  "esperado": {
+    "940001": {
+      "submit": "form_940001",
+      "ef": {
+        "usuario": "ef_form_940001usuario",
+        "clave": "ef_form_940001clave",
+        "datosusuario": "ef_form_940001datosusuario"
+      }
+    },
+    "940002": {
+      "submit": "form_940002",
+      "ef": {
+        "_datosusuario": "ef_form_940002_datosusuario",
+        "usuario": "ef_form_940002usuario"
+      }
+    }
+  },
+  "variantes_personalizacion": {
+    "940001": {
+      "efs": [
+        {"fila": "9503", "identificador": "datosusuario", "orden": 1},
+        {"fila": "9501", "identificador": "usuario", "orden": 2},
+        {"fila": "9502", "identificador": "clave", "orden": 3}
+      ]
+    }
+  },
+  "ml_agregados": ["0", "1", "s"],
+  "pagina_colision": [
+    {"objeto": "94000", "prefijo": "form", "efs": [{"fila": "701", "identificador": "1usuario"}]},
+    {"objeto": "940001", "prefijo": "form", "efs": [{"fila": "702", "identificador": "usuario"}]}
+  ]
+}
