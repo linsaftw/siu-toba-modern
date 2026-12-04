@@ -3,26 +3,46 @@
 # Uso: side.sh <etiqueta> <ref-git> <salida>
 #  - El arbol se obtiene con `git archive <ref>` en una copia de trabajo: no toca worktrees ni el arbol sucio.
 #  - Recursos Docker propios: contenedores siu-diff-<etiqueta>-{pg,web}. Nunca se tocan otros contenedores.
-#  - Variables: DIFF_PG_PORT (7533), DIFF_WEB_PORT (8099), DIFF_WORK (dir de copias, fuera del repo).
+#  - Variables: DIFF_PG_PORT, DIFF_WEB_PORT (inicio de la busqueda; se elige el primero libre en 127.0.0.1),
+#    DIFF_WORK (dir de copias, fuera del repo), DIFF_HTTP_CAP / DIFF_CLI_CAP / DIFF_UNIT_CAP (bytes),
+#    DIFF_CLI_TIMEOUT (20 s), DIFF_UNIT_TIMEOUT (900 s), DIFF_HTTP_TIMEOUT (20 s).
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
 LABEL="${1:?etiqueta}"; REF="${2:?ref git}"; OUT="${3:?directorio de salida}"
 RUNNER_IMAGE="${DIFF_RUNNER_IMAGE:-siu-toba-diff-runner:1}"
 PG_IMAGE="postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
-PG_PORT="${DIFF_PG_PORT:-7533}"
-WEB_PORT="${DIFF_WEB_PORT:-8099}"
+
+# Puerto libre comprobado en vivo (no derivado de checksums): se intenta conectar a 127.0.0.1:<p>;
+# si nadie escucha, el puerto esta libre. Avanza de a uno desde el inicio pedido.
+port_libre() { # $1 = puerto inicial ; imprime el primero libre o sale con 1
+  local p="$1" i
+  for ((i = 0; i < 200; i++, p++)); do
+    if ! (exec 3<>"/dev/tcp/127.0.0.1/$p") 2>/dev/null; then echo "$p"; return 0; fi
+    exec 3<&- 3>&- 2>/dev/null || true
+  done
+  return 1
+}
+PG_PORT="$(port_libre "${DIFF_PG_PORT:-7533}")" || { echo "FALLO: sin puerto PG libre" >&2; exit 3; }
+WEB_PORT="$(port_libre "$((PG_PORT + 1))")" || { echo "FALLO: sin puerto web libre" >&2; exit 3; }
 WORK="${DIFF_WORK:-/run/media/linsaftw/SDD/work/siu-diff-runs}/$LABEL"
 SRC="$WORK/src"
 PG="siu-diff-$LABEL-pg"
 WEB="siu-diff-$LABEL-web"
 DB=toba_trunk
 
+# Topes de bytes y tiempo (un caso desbordo 23 GB de stdout en una corrida anterior).
+HTTP_CAP="${DIFF_HTTP_CAP:-1048576}"; HTTP_TIMEOUT="${DIFF_HTTP_TIMEOUT:-20}"
+CLI_CAP="${DIFF_CLI_CAP:-1048576}"; CLI_TIMEOUT="${DIFF_CLI_TIMEOUT:-20}"
+UNIT_CAP="${DIFF_UNIT_CAP:-4194304}"; UNIT_TIMEOUT="${DIFF_UNIT_TIMEOUT:-900}"
+
 step() { echo "== $*" | tee -a "$OUT/SUMMARY.txt"; }
 fail() { echo "FALLO: $*" | tee -a "$OUT/SUMMARY.txt"; cleanup; exit 3; }
 cleanup() {
+  # Solo contenedores con el prefijo propio de este lado; nunca docker-pg-1 ni siu-demo-*.
   docker rm -f "$WEB" >/dev/null 2>&1
   docker rm -f "$PG" >/dev/null 2>&1
+  docker ps -aq --filter "name=^siu-diff-$LABEL-" 2>/dev/null | xargs -r docker rm -f >/dev/null 2>&1
 }
 trap cleanup EXIT
 
@@ -33,6 +53,7 @@ fi
 rm -rf "$WORK" "$OUT"
 mkdir -p "$SRC" "$OUT/raw/http" "$OUT/raw/cli" "$OUT/raw/unit" "$OUT/raw/db/pre" "$OUT/raw/db/post"
 : > "$OUT/SUMMARY.txt"
+echo "puertos: pg=$PG_PORT web=$WEB_PORT (primeros libres en 127.0.0.1)" >> "$OUT/SUMMARY.txt"
 
 step "ref: $REF"
 COMMIT="$(git -C "$REPO" rev-parse --verify "$REF^{commit}" 2>/dev/null)" || fail "ref no resuelve: $REF"
@@ -119,28 +140,48 @@ step "HTTP: bateria fija (battery/http.tsv), cookies en un frasco compartido"
 JAR="$WORK/cookies.txt"; : > "$JAR"
 while IFS=$'\t' read -r id method path data; do
   [[ -z "$id" || "$id" == \#* ]] && continue
-  args=(-sS --max-time 60 -o "$OUT/raw/http/$id.body" -D "$OUT/raw/http/$id.headers"
+  # Cuerpo acotado: curl escribe por pipe y head corta a HTTP_CAP bytes (curl recibe SIGPIPE).
+  args=(-sS --max-time "$HTTP_TIMEOUT" -o - -D "$OUT/raw/http/$id.headers"
         -b "$JAR" -c "$JAR" -H "Host: localhost:$WEB_PORT" -X "$method")
   if [ "$data" != "-" ]; then args+=(-H 'Content-Type: application/x-www-form-urlencoded' --data "$data"); fi
-  curl "${args[@]}" "http://127.0.0.1:$WEB_PORT$path" 2>"$OUT/raw/http/$id.curlerr"
-  echo $? > "$OUT/raw/http/$id.curlrc"
+  curl "${args[@]}" "http://127.0.0.1:$WEB_PORT$path" 2>"$OUT/raw/http/$id.curlerr" \
+    | head -c "$HTTP_CAP" > "$OUT/raw/http/$id.body"
+  echo "${PIPESTATUS[0]}" > "$OUT/raw/http/$id.curlrc"
+  [ "$(wc -c < "$OUT/raw/http/$id.body")" -ge "$HTTP_CAP" ] && echo "tope $HTTP_CAP bytes alcanzado" >> "$OUT/raw/http/$id.curlerr"
 done < "${HTTP_TSV:-$HERE/battery/http.tsv}"
 echo "http: $(ls "$OUT/raw/http" | grep -c '\.headers$') peticiones" >> "$OUT/SUMMARY.txt"
 
-step "CLI: bateria fija (battery/cli.tsv, 11 grupos de comandos)"
+step "CLI: bateria fija (battery/cli.tsv, grupos de comandos; topes: 1 MiB por salida, 20 s por caso)"
+# REGLA DE DISCO: stdout y stderr se truncan a 1 MiB (head -c) y cada caso tiene timeout 20 s.
+# Contenedor con nombre propio por caso: si el timeout deja vivo el contenedor, se fuerza con docker rm -f (solo el propio).
 while IFS=$'\t' read -r id args; do
   [[ -z "$id" || "$id" == \#* ]] && continue
+  cname="siu-diff-$LABEL-cli-$id"
+  errf="$WORK/cli-$id.err"
   # shellcheck disable=SC2086
-  "${RUN[@]}" sh -c "php bin/toba $args" >"$OUT/raw/cli/$id.stdout" 2>"$OUT/raw/cli/$id.stderr" </dev/null
-  echo $? > "$OUT/raw/cli/$id.exit"
+  timeout "$CLI_TIMEOUT" docker run --rm --name "$cname" --network host -v "$SRC:/app" -v "$WORK:/work" -w /app \
+    -e TOBA_INSTALACION_DIR=/app/instalacion "$RUNNER_IMAGE" \
+    sh -c "php bin/toba $args 2>/work/cli-$id.err" </dev/null 2>/dev/null \
+    | head -c "$CLI_CAP" >"$OUT/raw/cli/$id.stdout"
+  rc=${PIPESTATUS[0]}
+  docker rm -f "$cname" >/dev/null 2>&1
+  head -c "$CLI_CAP" "$errf" >"$OUT/raw/cli/$id.stderr" 2>/dev/null || : > "$OUT/raw/cli/$id.stderr"
+  rm -f "$errf"
+  echo "$rc" > "$OUT/raw/cli/$id.exit"
 done < "${CLI_TSV:-$HERE/battery/cli.tsv}"
 
-step "unit: toba test automaticos por categoria"
+step "unit: toba test automaticos por categoria (tope ${UNIT_CAP} bytes y ${UNIT_TIMEOUT} s por categoria)"
 while read -r cat; do
   [ -z "$cat" ] && continue
-  "${RUN[@]}" sh -c "php bin/toba test automaticos -p toba_testing -i desarrollo -c $cat" \
-    >"$OUT/raw/unit/$cat.log" 2>&1 </dev/null
-  echo $? > "$OUT/raw/unit/$cat.exit"
+  uname="siu-diff-$LABEL-unit-$cat"
+  timeout "$UNIT_TIMEOUT" docker run --rm --name "$uname" --network host -v "$SRC:/app" -v "$WORK:/work" -w /app \
+    -e TOBA_INSTALACION_DIR=/app/instalacion "$RUNNER_IMAGE" \
+    sh -c "php bin/toba test automaticos -p toba_testing -i desarrollo -c $cat" </dev/null 2>&1 \
+    | head -c "$UNIT_CAP" >"$OUT/raw/unit/$cat.log"
+  rc=${PIPESTATUS[0]}
+  docker rm -f "$uname" >/dev/null 2>&1
+  [ "$rc" = 124 ] && echo "timeout ${UNIT_TIMEOUT}s en $cat" >> "$OUT/SUMMARY.txt"
+  echo "$rc" > "$OUT/raw/unit/$cat.exit"
 done < "${UNIT_TXT:-$HERE/battery/unit.txt}"
 
 step "BD: estado despues de la bateria"

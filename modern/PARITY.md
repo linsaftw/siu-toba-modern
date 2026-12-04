@@ -37,6 +37,18 @@ Lint: 9 archivos con error de sintaxis en `php/3ros/` en ambos lados (mismo cont
 
 208 artefactos (CLI 33, DB 8, HTTP 155, unit 12): 208 iguales, 0 distintos.
 
+**Estado honesto (2026-12-04, slot 32).** La cifra 208/208 es de la corrida `20261203T230002`, con etiquetas `base` vs `integ` en su reporte, y no se reejecuto. Lo que se cambio en `modern/diff/` despues de esa corrida:
+
+- `side.sh`: puertos PG y web elegidos en vivo como primeros libres (antes fijos 7533/8099); topes de bytes y tiempo por caso para HTTP (1 MiB, 20 s), CLI (1 MiB, 20 s) y unit (4 MiB, 900 s); limpieza solo de contenedores `siu-diff-<lado>-*`.
+- `run.sh`: lados por version: `base`/`base2` (v3.5.2) y `b343`/`b343b` (v3.4.3), con su determinismo propio. La comparacion `base:b343` queda fuera por defecto porque mide cambio de version.
+- `README.md`: clasificacion upstream / probe propio / BD y tabla de topes.
+
+Validacion hecha: `bash -n` y `shellcheck` sobre `run.sh`, `side.sh`, `compare.sh`, `normalize.sh`; prueba de la funcion de puerto libre (devolvio 7534 porque 7533 ya estaba en uso en esta maquina).
+
+Lo NO verificado: la corrida nueva del harness (lados `b343`/`b343b` y los topes en vivo) no se ejecuto; por eso no hay cifra nueva para 3.4.3 en este reporte. La cifra 3.4.3 de 97 pass / 4 fail (seccion 1, tabla de categorias) viene de corridas previas de la suite, no de este harness. `docs/compatibility/matrix.yml` citado en el reporte anterior no existe en este repo. El diferencial mide solo la superficie de la bateria (CLI help, 155 HTTP con credenciales ficticias, 12 categorias unit, 8 tablas): no demuestra equivalencia de toda clase o extension.
+
+Siguiente paso: ejecutar `flock -w 1800 <repo>/.artifacts/heavy.lock modern/diff/run.sh` y reemplazar esta seccion con el stamp, los conteos por capa y los distintos reales.
+
 ## 3. Porcentaje verificado sobre `modern/inventory/symbols.json`
 
 Superficie declarada en `symbols.json` (campo `counts`):

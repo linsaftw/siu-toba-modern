@@ -14,3 +14,47 @@ c13	base
 c14	doc
 c15	toba
 c16	comando_inexistente
+c17	base listar --help
+c18	base registrar --help
+c19	base desregistrar --help
+c20	base crear --help
+c21	base eliminar --help
+c22	base ejecutar_sql --help
+c23	base test_conexion --help
+c24	base actualizar_secuencias --help
+c25	doc wiki --help
+c26	doc api_php --help
+c27	doc api_js --help
+c28	instancia info --help
+c29	instancia verifica_existencia --help
+c30	instancia exportar --help
+c31	instancia regenerar --help
+c32	instancia crear_usuario --help
+c33	instancia editar_acceso --help
+c34	instancia desbloquear_ips --help
+c35	instancia migrar_toba --help
+c36	proyecto info --help
+c37	proyecto crear --help
+c38	proyecto compilar --help
+c39	proyecto ver_log --help
+c40	proyecto roles_script --help
+c41	proyecto actualizar --help
+c42	proyecto autoload --help
+c43	proyecto publicar --help
+c44	test automaticos --help
+c45	test convenciones --help
+c46	test ci --help
+c47	item ejecutar --help
+c48	nucleo validar_js --help
+c49	nucleo zipversion --help
+c50	personalizacion test --help
+c51	servicios_web serv_generar_doc --help
+c52	instancia info -i desarrollo
+c53	test convenciones -p toba_testing -i desarrollo
+c54	base listar --opcion_inexistente
+c55	instancia info -i no_existe_instancia
+c56	proyecto info -p no_existe_proyecto -i desarrollo
+c57	test convenciones -p no_existe -i desarrollo
+c58	servicios_web comando_inexistente
+c59	instalacion instalar --help
+c60	doc --version

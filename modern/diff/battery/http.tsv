@@ -40,3 +40,16 @@ e13.bad	GET	/www/js/utilidades/ckeditor4/samples/old/assets/posteddata.php?op=__
 e13.post	POST	/www/js/utilidades/ckeditor4/samples/old/assets/posteddata.php	usuario=diff&clave=diff&op=login
 raiz.get	GET	/	-
 raiz.404	GET	/no_existe_diff.php	-
+e14.get.op_vacio	GET	/proyectos/toba_referencia/www/aplicacion.php?op=	-
+e15.post.clave_vacia	POST	/proyectos/toba_referencia/www/aplicacion.php	usuario=&clave=&op=login
+e16.post.clave_mala	POST	/proyectos/toba_referencia/www/aplicacion.php	usuario=diff&clave=mal&op=login
+e17.put	PUT	/proyectos/toba_referencia/www/servicios.php	-
+e18.delete	DELETE	/proyectos/toba_referencia/www/rest.php	-
+e19.head	HEAD	/	-
+e20.get.encoded_dotdot	GET	/proyectos/toba_referencia/www/%2e%2e/aplicacion.php	-
+e21.get.rest_recurso	GET	/proyectos/toba_referencia/www/rest.php/recurso_inexistente	-
+e22.get.servicios_op_no_existe	GET	/php/modelo/template_proyecto/www/servicios.php?op=__no_existe__	-
+e23.get.index	GET	/index.php	-
+e24.get.favicon	GET	/favicon.ico	-
+e25.get.toba_testing_servicios	GET	/proyectos/toba_testing/www/servicios.php	-
+e26.post.usuario_inexistente	POST	/proyectos/toba_referencia/www/aplicacion.php	usuario=no_existe_diff&clave=x&op=login
