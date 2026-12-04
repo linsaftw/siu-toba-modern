@@ -1,0 +1,50 @@
+# Verificacion de regresiones reales (diferencial base vs integracion)
+
+Fecha de corrida: 2026-12-03. Repo: `siu-toba-modern` (rama `modernization/harness-compat`, HEAD 6219e6127).
+
+## Referencias comparadas
+
+| Rol | Ref | Descripcion |
+|---|---|---|
+| base | `6219e6127` | `acb20a865` (v3.5.2 + hotfix) + parche de compatibilidad del harness PHP 8.3 (solo `php/modelo/lib/testing_unitario/*`, `proyectos/toba_testing/*`, `modern/`) |
+| integ | `modernization/integration` = `191fb6547` | integracion de areas (19 commits sobre `acb20a865`, incluye el parche de compat) |
+
+Nota: la corrida anterior usaba `integ` en `293b1f737` (sin los parches de compat) y base `v3.5.2` sin compat. Esa comparacion no era valida: el lado base terminaba en un `Fatal error` (`toba_clase_php::set_meta_clase()`) que solo el shim `toba_invoker_errores` del harness evita. Ver seccion "Diferencias observadas".
+
+## Corridas del diferencial (`modern/diff/run.sh`)
+
+| Stamp | base | integ | Resultado |
+|---|---|---|---|
+| 20261203T221453 | v3.5.2 (sin compat) | 293b1f737 (sin compat) | 208 comparados, 199 iguales, 9 distintos (8 `Last-Modified`, unit `todas` exit 255 vs 1) |
+| 20261203T225734 | acb20a865 (sin compat) | 191fb6547 | 208 comparados, 206 iguales, 2 distintos (unit `todas` exit 255 vs 1 y log) |
+| 20261203T230002 | 6219e6127 (acb20a865 + compat) | 191fb6547 | **208 comparados, 208 iguales, 0 distintos, 0 solo-lado** |
+
+Capas de la corrida final: cli 33/33, db 8/8, http 155/155, unit 12/12.
+
+## Clasificacion de cada diferencia observada
+
+| # | Artefacto(s) | Diferencia | Clasificacion | Accion |
+|---|---|---|---|---|
+| 1 | `http/e01.post.headers`, `e04..e09.post.headers` (8 artefactos, corrida 221453) | cabecera `Last-Modified` con hora de pared | No determinismo documentado (hora de la peticion) | Normalizacion `Last-Modified: <LM>` en `modern/diff/normalize.sh`, documentada en `modern/diff/NORMALIZATION.md`. Presencia y orden de la cabecera siguen comparandose. |
+| 2 | `unit/todas.exit` (255 vs 1) y `unit/todas.log` (corridas 221453 y 225734) | base muere con `Fatal error: Uncaught Error: Call to undefined method toba_clase_php::set_meta_clase()` en `test_reflexion.php:82` | Hardening del harness (no producto). El `Error` de PHP 7+ no lo atrapa SimpleTest 1.3; el shim `toba_invoker_errores` (commit 6219e6127) lo reporta como excepcion del caso y sigue | Base con compat (6219e6127): exit 1 en ambos lados, log identico. Resuelto por referencia correcta, no por cambio de producto. |
+| 3 | `unit/*` (corrida 230002) | ninguna | Iguales | Ninguna |
+
+## Candidatos a regresion revisados
+
+Todos los errores de la suite aparecen identicos en base (6219e6127) e integracion (191fb6547). Ninguno es regresion introducida por la integracion. Se verifico contra `acb20a865` y `v3.4.3` con `git grep` / `git ls-tree`.
+
+| Candidato | Evidencia en el codigo | Causa | Clasificacion | Accion |
+|---|---|---|---|---|
+| `ef_editable_numero`, `ef_multi_seleccion`, `ef_editable_numero_porcentaje`, `ef_editable` | `class ef_*` no existe en `acb20a865`, `v3.4.3` ni `191fb6547`. Existen `php/nucleo/componentes/interface/efs/toba_ef_editable.php`, `toba_ef_multi_seleccion.php` | Los tests usan nombres de clase anteriores al prefijo `toba_ef_` | Fallo preexistente del baseline (tests obsoletos) | No corregido: arreglarlo es editar el test/fixture. Registrado para la unidad de tests. |
+| `toba_clase_php::set_meta_clase()`, `toba_clase_php::set_objeto()` | `function set_meta_clase` y `set_objeto` como metodo de `toba_clase_php` no existen en ninguna de las tres refs | Metodos llamados por `test_reflexion.php` y `test_elemento_toba.php` que no existen en el arbol | Fallo preexistente del baseline | No corregido (mismo motivo) |
+| `nucleo/browser/hilo.php` (y `hilo_version_test` mock) | `hilo.php` no existe en `acb20a865`, `v3.4.3` ni `191fb6547`. Fue eliminado por `62a865cff` ("Se elimina la carpeta nucleo/browser") | El mock `proyectos/toba_testing/php/testing/mocks/hilo_version_test.php` extiende una clase que ya no existe. No es autoload roto: el archivo fue borrado | Fallo preexistente del baseline (mock obsoleto) | No corregido |
+| `toba_catalogo_items_base.php:133` `set_nivel()` sobre `false` | `ordenar_recursivo($raiz, 0)` con `$raiz = buscar_carpeta_inicial()` que puede devolver `false` cuando el catalogo no tiene carpeta inicial. Mismo codigo en base | Caso de borde de producto (catalogo sin raiz) ejercido por el test `test_arbol_denegar_permisos` | Preexistente en producto, no regresion. Se reporta como defecto latente | No corregido en esta pasada: cambiaria comportamiento de producto. Siguiente unidad: guard `if (! $raiz) return;` + test de regresion propio. |
+| `asignador_objetos`, `permisos`, `dr_prueba.php` | ausentes en las tres refs | fixtures/clases del test inexistentes | Preexistente | No corregido |
+| `DBA: La BASE solicitada no esta definida` (`desarrollo toba_testing perfil_datos`, `instancia`) | `bases.ini` generado por el instalador no trae la fuente; el harness la agrega en `baseline.sh` | Configuracion del harness | Preexistente y ya documentado en `COMPAT-HARNESS.md` | Sin cambio |
+
+## Conclusion
+
+- No se encontro regresion de producto introducida por la integracion `modernization/integration` respecto a `acb20a865` + compat. El diferencial queda 208/208 iguales.
+- Las fallas de la suite son preexistentes en el baseline (tests y mocks que referencian clases o archivos que ya no existen) y se mantienen identicas en candidato.
+- No se debilito ni se borro ningun test. No se toco `php/3ros/`.
+- Riesgo registrado: el diferencial de `unit` no es un gate (categorias con 0/0 casos en el diferencial, exit 1 en ambos lados). La paridad de la suite se mide con `baseline.sh` (ver PARITY.md).

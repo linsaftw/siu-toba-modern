@@ -1,0 +1,1873 @@
+{
+  "stamp": "20261203T230002",
+  "comparaciones": [
+    {
+      "left": "base",
+      "right": "integ",
+      "normalizacion": "modern/diff/NORMALIZATION.md",
+      "totales": {
+        "artefactos": 208,
+        "iguales": 208,
+        "distintos": 0,
+        "solo_izquierda": 0,
+        "solo_derecha": 0,
+        "peticiones_http": 41,
+        "peticiones_http_con_estado_distinto": 0,
+        "comandos_cli": 11,
+        "comandos_cli_distintos": 0,
+        "categorias_unit": 6,
+        "categorias_unit_distintas": 0
+      },
+      "por_capa": [
+        {
+          "layer": "cli",
+          "artefactos": 33,
+          "iguales": 33,
+          "distintos": 0
+        },
+        {
+          "layer": "db",
+          "artefactos": 8,
+          "iguales": 8,
+          "distintos": 0
+        },
+        {
+          "layer": "http",
+          "artefactos": 155,
+          "iguales": 155,
+          "distintos": 0
+        },
+        {
+          "layer": "unit",
+          "artefactos": 12,
+          "iguales": 12,
+          "distintos": 0
+        }
+      ],
+      "http": [
+        {
+          "id": "e01.bad",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e01.get",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e01.post",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e02.bad",
+          "left": "",
+          "right": "",
+          "same": true
+        },
+        {
+          "id": "e02.get",
+          "left": "",
+          "right": "",
+          "same": true
+        },
+        {
+          "id": "e02.post",
+          "left": "",
+          "right": "",
+          "same": true
+        },
+        {
+          "id": "e03.bad",
+          "left": "HTTP/1.1 500 Internal Server Error",
+          "right": "HTTP/1.1 500 Internal Server Error",
+          "same": true
+        },
+        {
+          "id": "e03.get",
+          "left": "HTTP/1.1 500 Internal Server Error",
+          "right": "HTTP/1.1 500 Internal Server Error",
+          "same": true
+        },
+        {
+          "id": "e03.post",
+          "left": "HTTP/1.1 500 Internal Server Error",
+          "right": "HTTP/1.1 500 Internal Server Error",
+          "same": true
+        },
+        {
+          "id": "e04.bad",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e04.get",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e04.post",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e05.bad",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e05.get",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e05.post",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e06.bad",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e06.get",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e06.post",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e07.bad",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e07.get",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e07.post",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e08.bad",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e08.get",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e08.post",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e09.bad",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e09.get",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e09.post",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e10.bad",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e10.get",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e10.post",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e11.bad",
+          "left": "HTTP/1.1 500 Internal Server Error",
+          "right": "HTTP/1.1 500 Internal Server Error",
+          "same": true
+        },
+        {
+          "id": "e11.get",
+          "left": "HTTP/1.1 500 Internal Server Error",
+          "right": "HTTP/1.1 500 Internal Server Error",
+          "same": true
+        },
+        {
+          "id": "e11.post",
+          "left": "HTTP/1.1 500 Internal Server Error",
+          "right": "HTTP/1.1 500 Internal Server Error",
+          "same": true
+        },
+        {
+          "id": "e12.bad",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e12.get",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e12.post",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e13.bad",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e13.get",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "e13.post",
+          "left": "HTTP/1.1 200 OK",
+          "right": "HTTP/1.1 200 OK",
+          "same": true
+        },
+        {
+          "id": "raiz.404",
+          "left": "HTTP/1.1 404 Not Found",
+          "right": "HTTP/1.1 404 Not Found",
+          "same": true
+        },
+        {
+          "id": "raiz.get",
+          "left": "HTTP/1.1 404 Not Found",
+          "right": "HTTP/1.1 404 Not Found",
+          "same": true
+        }
+      ],
+      "cli": [
+        {
+          "id": "c01",
+          "left_exit": "0",
+          "right_exit": "0",
+          "same": true
+        },
+        {
+          "id": "c02",
+          "left_exit": "0",
+          "right_exit": "0",
+          "same": true
+        },
+        {
+          "id": "c03",
+          "left_exit": "0",
+          "right_exit": "0",
+          "same": true
+        },
+        {
+          "id": "c04",
+          "left_exit": "0",
+          "right_exit": "0",
+          "same": true
+        },
+        {
+          "id": "c05",
+          "left_exit": "0",
+          "right_exit": "0",
+          "same": true
+        },
+        {
+          "id": "c06",
+          "left_exit": "0",
+          "right_exit": "0",
+          "same": true
+        },
+        {
+          "id": "c07",
+          "left_exit": "0",
+          "right_exit": "0",
+          "same": true
+        },
+        {
+          "id": "c08",
+          "left_exit": "0",
+          "right_exit": "0",
+          "same": true
+        },
+        {
+          "id": "c09",
+          "left_exit": "0",
+          "right_exit": "0",
+          "same": true
+        },
+        {
+          "id": "c10",
+          "left_exit": "0",
+          "right_exit": "0",
+          "same": true
+        },
+        {
+          "id": "c11",
+          "left_exit": "0",
+          "right_exit": "0",
+          "same": true
+        }
+      ],
+      "unit": [
+        {
+          "id": "test_administrador",
+          "left_exit": "1",
+          "right_exit": "1",
+          "left_summary": "OK Test cases run: 0/0, Passes: 0, Failures: 0, Exceptions: 0 ",
+          "right_summary": "OK Test cases run: 0/0, Passes: 0, Failures: 0, Exceptions: 0 ",
+          "same": true
+        },
+        {
+          "id": "test_ef",
+          "left_exit": "1",
+          "right_exit": "1",
+          "left_summary": "OK Test cases run: 0/0, Passes: 0, Failures: 0, Exceptions: 0 ",
+          "right_summary": "OK Test cases run: 0/0, Passes: 0, Failures: 0, Exceptions: 0 ",
+          "same": true
+        },
+        {
+          "id": "test_items",
+          "left_exit": "1",
+          "right_exit": "1",
+          "left_summary": "OK Test cases run: 0/0, Passes: 0, Failures: 0, Exceptions: 0 ",
+          "right_summary": "OK Test cases run: 0/0, Passes: 0, Failures: 0, Exceptions: 0 ",
+          "same": true
+        },
+        {
+          "id": "test_objetos",
+          "left_exit": "1",
+          "right_exit": "1",
+          "left_summary": "OK Test cases run: 0/0, Passes: 0, Failures: 0, Exceptions: 0 ",
+          "right_summary": "OK Test cases run: 0/0, Passes: 0, Failures: 0, Exceptions: 0 ",
+          "same": true
+        },
+        {
+          "id": "test_varios",
+          "left_exit": "1",
+          "right_exit": "1",
+          "left_summary": "OK Test cases run: 0/0, Passes: 0, Failures: 0, Exceptions: 0 ",
+          "right_summary": "OK Test cases run: 0/0, Passes: 0, Failures: 0, Exceptions: 0 ",
+          "same": true
+        },
+        {
+          "id": "todas",
+          "left_exit": "1",
+          "right_exit": "1",
+          "left_summary": "",
+          "right_summary": "",
+          "same": true
+        }
+      ],
+      "artefactos": [
+        {
+          "layer": "cli",
+          "id": "cli/c01.exit",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c01.stderr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c01.stdout",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c02.exit",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c02.stderr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c02.stdout",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c03.exit",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c03.stderr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c03.stdout",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c04.exit",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c04.stderr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c04.stdout",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c05.exit",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c05.stderr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c05.stdout",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c06.exit",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c06.stderr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c06.stdout",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c07.exit",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c07.stderr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c07.stdout",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c08.exit",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c08.stderr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c08.stdout",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c09.exit",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c09.stderr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c09.stdout",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c10.exit",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c10.stderr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c10.stdout",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c11.exit",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c11.stderr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "cli",
+          "id": "cli/c11.stdout",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "db",
+          "id": "db/post/filas.txt",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "db",
+          "id": "db/post/schema.err",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "db",
+          "id": "db/post/schema.sql",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "db",
+          "id": "db/post/tablas.txt",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "db",
+          "id": "db/pre/filas.txt",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "db",
+          "id": "db/pre/schema.err",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "db",
+          "id": "db/pre/schema.sql",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "db",
+          "id": "db/pre/tablas.txt",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e01.bad.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e01.bad.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e01.bad.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e01.bad.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e01.get.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e01.get.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e01.get.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e01.get.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e01.post.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e01.post.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e01.post.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e01.post.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e02.bad.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e02.bad.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e02.bad.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e02.get.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e02.get.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e02.get.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e02.post.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e02.post.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e02.post.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e03.bad.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e03.bad.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e03.bad.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e03.get.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e03.get.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e03.get.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e03.post.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e03.post.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e03.post.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e04.bad.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e04.bad.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e04.bad.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e04.bad.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e04.get.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e04.get.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e04.get.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e04.get.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e04.post.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e04.post.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e04.post.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e04.post.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e05.bad.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e05.bad.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e05.bad.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e05.bad.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e05.get.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e05.get.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e05.get.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e05.get.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e05.post.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e05.post.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e05.post.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e05.post.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e06.bad.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e06.bad.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e06.bad.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e06.bad.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e06.get.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e06.get.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e06.get.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e06.get.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e06.post.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e06.post.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e06.post.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e06.post.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e07.bad.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e07.bad.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e07.bad.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e07.bad.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e07.get.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e07.get.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e07.get.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e07.get.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e07.post.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e07.post.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e07.post.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e07.post.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e08.bad.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e08.bad.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e08.bad.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e08.bad.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e08.get.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e08.get.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e08.get.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e08.get.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e08.post.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e08.post.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e08.post.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e08.post.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e09.bad.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e09.bad.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e09.bad.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e09.bad.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e09.get.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e09.get.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e09.get.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e09.get.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e09.post.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e09.post.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e09.post.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e09.post.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e10.bad.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e10.bad.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e10.bad.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e10.bad.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e10.get.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e10.get.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e10.get.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e10.get.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e10.post.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e10.post.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e10.post.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e10.post.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e11.bad.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e11.bad.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e11.bad.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e11.get.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e11.get.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e11.get.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e11.post.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e11.post.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e11.post.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e12.bad.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e12.bad.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e12.bad.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e12.bad.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e12.get.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e12.get.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e12.get.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e12.get.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e12.post.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e12.post.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e12.post.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e12.post.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e13.bad.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e13.bad.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e13.bad.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e13.bad.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e13.get.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e13.get.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e13.get.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e13.get.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e13.post.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e13.post.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e13.post.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/e13.post.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/raiz.404.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/raiz.404.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/raiz.404.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/raiz.404.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/raiz.get.body",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/raiz.get.curlerr",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/raiz.get.curlrc",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "http",
+          "id": "http/raiz.get.headers",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "unit",
+          "id": "unit/test_administrador.exit",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "unit",
+          "id": "unit/test_administrador.log",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "unit",
+          "id": "unit/test_ef.exit",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "unit",
+          "id": "unit/test_ef.log",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "unit",
+          "id": "unit/test_items.exit",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "unit",
+          "id": "unit/test_items.log",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "unit",
+          "id": "unit/test_objetos.exit",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "unit",
+          "id": "unit/test_objetos.log",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "unit",
+          "id": "unit/test_varios.exit",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "unit",
+          "id": "unit/test_varios.log",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "unit",
+          "id": "unit/todas.exit",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        },
+        {
+          "layer": "unit",
+          "id": "unit/todas.log",
+          "status": "same",
+          "changed_lines": 0,
+          "excerpt": ""
+        }
+      ]
+    }
+  ]
+}

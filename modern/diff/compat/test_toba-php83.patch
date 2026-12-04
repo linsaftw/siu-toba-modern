@@ -1,0 +1,11 @@
+--- a/proyectos/toba_testing/php/testing/test_toba.php
++++ b/proyectos/toba_testing/php/testing/test_toba.php
+@@ -22,7 +22,7 @@
+ 		}
+ 	}
+ 
+-	function run(&$reporter)
++	function run($reporter)
+     {
+ 		$this->pre_run();
+ 		parent::run($reporter);

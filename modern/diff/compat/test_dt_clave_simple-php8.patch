@@ -1,0 +1,11 @@
+--- a/proyectos/toba_testing/php/testing/test_objetos/test_dt_clave_simple.php	2026-12-03 22:05:42.811118079 -0300
++++ b/proyectos/toba_testing/php/testing/test_objetos/test_dt_clave_simple.php	2026-12-03 22:05:42.884116512 -0300
+@@ -27,7 +27,7 @@
+ 	//-- Mostrar Informacion
+ 	//----------------------------------------------
+ 
+-	function dump($mensaje="Info")
++	function dump($mensaje="Info", $message=false)
+ 	{
+ 		$this->dt->info();
+ 	}

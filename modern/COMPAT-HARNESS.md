@@ -62,3 +62,15 @@ Logs: `.artifacts/3.5.2/07-<cat>.log` y `.artifacts/3.4.3/07-<cat>.log`. Resumen
 Nota: en v3.4.3 `objetos` cuenta 159 excepciones frente a 64 en v3.5.2 con las mismas clusters
 de causa (DBA, dr_prueba, hilo). La diferencia de conteo no esta explicada.
 Lint: 9 archivos BAD en ambos tags (ver `.artifacts/<tag>/04-lint.log`).
+
+## Parches usados por el diferencial (`modern/diff/compat/`)
+
+El diferencial (`modern/diff/side.sh`) aplica sobre cada copia de `git archive <ref>` solo los parches de signatura minimos que hacen correr la suite a ambos lados por igual. No incluye los shims de la tabla anterior (`toba_invoker_errores`, alias de `ejecutar_sql`, `assertExpectation`, ctor PHP4): esos cambian la ejecucion y no se aplican al diferencial. Cada parche es un diff unificado contra el commit `v3.5.2`.
+
+| Parche | Cambio | Equivalencia |
+|---|---|---|
+| `test_toba-php83.patch` | `run(&$reporter)` -> `run($reporter)` | mismo cuerpo; objeto pasado por identificador |
+| `toba_test_lista_casos-php8.patch` | `call_user_func(array($c,'get_descripcion'))` -> `get_descripcion_caso()` con `ReflectionMethod` | los `get_descripcion()` devuelven un literal |
+| `test_dt_clave_simple-php8.patch` | `dump($mensaje="Info")` -> `dump($mensaje="Info", $message=false)` | parametro opcional agregado; cuerpo identico |
+
+Ademas, el diferencial prepone `auto_prepend_file` al servidor web para exponer `TOBA_DIR` en `$_SERVER` (equivalente a `SetEnv` de Apache). No altera la aplicacion.
