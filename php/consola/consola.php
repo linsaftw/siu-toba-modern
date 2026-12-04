@@ -263,6 +263,17 @@ class consola implements toba_proceso_gui
 	// Interaccion con el usuario
 	//------------------------------------------------------------------------
 
+	protected function leer_linea_stdin()
+	{
+		$linea = fgets( STDIN );
+		if ( $linea === false ) {
+			// EOF: sin esto los dialogos reintentan para siempre (CPU al 100%).
+			fwrite( STDERR, "\nEntrada estandar finalizada (EOF) antes de completar el dialogo. Use -k/-d o provea la entrada completa.\n" );
+			exit( 1 );
+		}
+		return trim( $linea );
+	}
+
 	function dialogo_simple( $texto, $defecto = null, $extra=null)
 	{
 		$this->imprimir("$texto (Si o No)\n");
@@ -272,7 +283,7 @@ class consola implements toba_proceso_gui
 		do {
 			$this->imprimir("(s/n):");
 
-			$respuesta = trim( fgets( STDIN ) );
+			$respuesta = $this->leer_linea_stdin();
 			if (isset($defecto) && $respuesta == '') {
 				$respuesta = ($defecto) ? 's' : 'n';
 			}
@@ -286,7 +297,7 @@ class consola implements toba_proceso_gui
 	{
 		do {
 			$this->imprimir("$categoria: ");
-			$respuesta = trim( fgets( STDIN ) );
+			$respuesta = $this->leer_linea_stdin();
 			$ok = ( ( trim($respuesta != '') && ( $obligatorio ) ) ||  ( ! $obligatorio  ) );
 		} while ( ! $ok );
 		return $respuesta;
@@ -321,7 +332,7 @@ class consola implements toba_proceso_gui
 			} else {
 				$this->imprimir("($txt): ");
 			}
-			$respuesta = trim( fgets( STDIN ) );
+			$respuesta = $this->leer_linea_stdin();
 			if (isset($defecto) && $respuesta == '') {
 				return $defecto;
 			}

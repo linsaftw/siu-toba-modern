@@ -111,7 +111,7 @@ class comando_instalacion extends comando_toba
 		if ($alias ==  '/toba') {												//Si viene el alias por defecto, le agrego el nro de version
 			$alias = $alias. '_' . toba_modelo_instalacion::get_version_actual()->get_release();
 		}
-		$id_desarrollo = (isset($param['-d'])) ? $param['-d'] : $this->definir_id_grupo_desarrollo();
+		$id_desarrollo = (isset($param['-d']) && ctype_digit((string) $param['-d'])) ? (int) $param['-d'] : $this->definir_id_grupo_desarrollo();
 		$tipo_instalacion = (isset($param['-t'])) ? $param['-t'] : $this->definir_tipo_instalacion_produccion();
 		$nombre = (isset($param['-n'])) ? $param ['-n'] : $this->definir_nombre_instalacion();
 		toba_modelo_instalacion::crear($id_desarrollo, $alias, $nombre, $tipo_instalacion);
