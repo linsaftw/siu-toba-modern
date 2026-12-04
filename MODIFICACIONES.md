@@ -59,3 +59,12 @@ Motivo: corrección de markup y escape seguro del cuerpo del texto.
 Firma pública (`ei_texto($texto, $titulo=null)`), nombre y parámetros: sin cambios.
 
 Verificación: `php -l` en `php:8.3-cli` (digest fijo) sobre el archivo. No hay golden de salida de `ei_texto` en esta entrega.
+---
+
+## Área persistencia (rama `modernization/persistencia`)
+
+### php/modelo/info/toba_catalogo_items_base.php — método `ordenar()`
+- Cambio: si la carpeta inicial no está en el listado de items (catálogo sin raíz), `ordenar()` retorna antes de recorrer el árbol. Antes llamaba `set_nivel()` sobre `false` y terminaba en fatal (`Call to a member function set_nivel() on false`).
+- Motivo: `buscar_carpeta_inicial()` devuelve `false` en ese caso y el guard no existía.
+- Comportamiento observable: el caso normal (con raíz) no cambia. Sin raíz, el catálogo ya no falla y conserva el orden de carga.
+- Prueba: `proyectos/toba_referencia/test/info/CatalogoItemsBaseTest.php` (`php` en Docker `php:8.3-cli` con digest fijo). Sin el guard falla con el fatal; con el guard, 8 pruebas OK.

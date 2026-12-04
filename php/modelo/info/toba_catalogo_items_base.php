@@ -119,6 +119,10 @@ class toba_catalogo_items_base
 		if ($this->usa_niveles) {
 			//---Se recorre el arbol para poner los niveles
 			$raiz = $this->buscar_carpeta_inicial();
+			if ($raiz === false) {
+				//Catalogo sin raiz (la carpeta inicial no esta en el listado): no hay arbol que recorrer
+				return;
+			}
 			$this->items_ordenados = array();
 			$this->camino = array();
 			$this->ordenar_recursivo($raiz, 0);
