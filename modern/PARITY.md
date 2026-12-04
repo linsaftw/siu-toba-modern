@@ -99,7 +99,7 @@ Verificados (sin cambios en esta seccion; ver 3.2): endpoints web 13 y comandos 
 #### 3.3.1 Otros tests REST del arbol (2026-12-04)
 
 - `ContratoSwaggerTest.php`: NOT_RUN. Ejecutado con `TEST_REL=... modern/dropin/errores_contrato.sh` (run `20261204032101-1000736`, instalacion OK en ambos lados). Sale con exit 2 en ambos: `uso: php ContratoSwaggerTest.php <guarani_v1.json> <guarani_v2.json>`. Requiere los dos Swagger de Guarani v1/v2, que no estan versionados en ningun repo del workspace. El test compara esos JSON, no el codigo Toba, asi que no es un diferencial baseline vs candidato: el resultado seria igual por construccion. Pendiente: aportar los JSON (fuera del repo) y correrlo solo como control de documentacion.
-- `personas/recurso_personasTest.php`, `personas/deportes/recurso_deportesTest.php`, `personas/juegos_de_mesa/recurso_juegos_de_mesaTest.php`: NOT_RUN. Heredan `PHPUnit_Framework_TestCase` (`nucleo/lib/rest/rest_test_case.php`) y no hay PHPUnit en `vendor/` (`vendor/bin` solo tiene lint) ni en la imagen `siu-toba-baseline:3.5.2`. Pendiente: runner PHPUnit 4/5 en un contenedor propio, sin tocar `composer.lock`.
+- `personas/recurso_personasTest.php`, `personas/deportes/recurso_deportesTest.php`, `personas/juegos_de_mesa/recurso_juegos_de_mesaTest.php`: EJECUTADO con PHPUnit 7.5.20 en imagen propia (run `20261204042047-1520874`, ver 3.5). 9 pruebas: 0 pasan en baseline y candidato; 5 errores y 4 omitidas por dependencia en ambos. Sin regresion nueva.
 - Corpus nuevo de metadatos/sesion/CLI: NOT_RUN en esta entrega (no se agregaron casos).
 
 ### 3.4 Corpus ampliado ABI, sesiones (2026-12-04, iteracion 2)
@@ -123,7 +123,32 @@ Antes (corte 3.3): 24 simbolos verificados (11 CLI + 13 endpoints) sobre 43046; 
 NOT_RUN en esta entrega (con motivo):
 - CLI con subcomandos nuevos: no se agregaron casos (la bateria de 47 casos de `modern/diff/cli/` sigue igual y no se identificaron subcomandos nuevos sin cubrir).
 - Fingerprint SQL/esquema tras instalacion no interactiva baseline vs candidato (`modern/dropin/run.sh`): NOT_RUN. Costo de Postgres y suites por caso; pendiente con `CASES="sin_override"`.
-- PHPUnit REST de `proyectos/toba_referencia` (`personas/*Test.php`): NOT_RUN. Requiere PHPUnit 4/5 en una imagen propia, no instalado en esta entrega.
+- PHPUnit REST de `proyectos/toba_referencia` (`personas/*Test.php`): EJECUTADO, 0/9 pasan en baseline y candidato (ver 3.5). Bloqueo compartido: la suite corre sin solicitud HTTP y `toba_logger_ws` pide `toba::solicitud()`.
+- Scripts `*_test.php` sin PHPUnit (`php/testing/seguridad/sesion_cookies_test.php`, `php/nucleo/modern/tests/*`, `modern/compat/ef-ids/EfIdGenerationTest.php`, `proyectos/toba_referencia/test/info/CatalogoItemsBaseTest.php`): no extienden TestCase, son `php archivo` con exit code. No se corren con PHPUnit.
+
+## 3.5 PHPUnit REST de `proyectos/toba_referencia` (`modern/phpunit/run_phpunit.sh`, 2026-12-04)
+
+Runner: imagen `siu-toba-phpunit:local` (`modern/phpunit/Dockerfile`, base `php:8.3-cli`). PHPUnit no entra en el repo ni en `composer.lock`: vive en `/opt/phpunit` dentro de la imagen. Version PHPUnit 7.5.20 sobre PHP 8.3.37 con `--ignore-platform-req=php`: los tests heredan `PHPUnit_Framework_TestCase` y su `setUp()` sin tipo de retorno no es compatible con PHPUnit 8+. Parches solo en la copia de la imagen: alias `PHPUnit_Framework_TestCase` (`phpunit-compat.php`) y anulacion del caso `<var>` de `Util/Configuration.php` (referencia a `$GLOBALS`, prohibida desde PHP 8.1). PHPUnit 7.5.x tiene el advisory PKSA-z3gr-8qht-p93v: se instala con `--no-security-blocking` solo en esta imagen de prueba, sin servir su vendor por web.
+
+Gates: instalacion y `proyecto cargar toba_referencia` OK en ambos lados (sin `ERROR` en log, `apex_proyecto` presente). Postgres 18 propio en `127.0.0.1:7751`. Fuentes: baseline `v3.5.2` (`acb20a865`), candidato `modernization/integration` (`50376ffc4`), por `git archive`; vendor = copia del worktree con `composer.lock` identico (sha256).
+
+Corrida `20261204042047-1520874`, 9 pruebas (personas 7, deportes 1, juegos_de_mesa 1):
+
+| Lado | Config | Pasan | Errores | Omitidas (dependencia) | Causa del error |
+|---|---|---|---|---|---|
+| baseline v3.5.2 | tal cual | 0 | 5 | 4 | `No se encuentra definido el parametro solicitado` (clave `autenticacion` obligatoria, `toba_rest.php:178`) |
+| baseline v3.5.2 | + `autenticacion = basic` en `servidor.ini` | 0 | 5 | 4 | `htmlentities(): Passing null` deprecado en PHP 8.3 (`toba_http.php:99`), convertido a error por PHPUnit |
+| candidato | tal cual | 0 | 5 | 4 | `Call to a member function get_id() on null` (`toba_logger_ws.php:43`, `toba::solicitud()` null en consola) |
+| candidato | + `autenticacion = basic` | 0 | 5 | 4 | igual que candidato tal cual |
+
+Clasificacion:
+- 0/9 pasan en ambos lados. Ninguna prueba REST por PHPUnit queda verde todavia.
+- Regresiones nuevas: 0. Las mismas 9 pruebas fallan en ambos lados. El candidato supera los dos bloqueos del baseline (clave `autenticacion` obligatoria y `htmlentities(null)` en PHP 8.3, ver `php/nucleo/lib/toba_http.php` y `toba_rest.php` en el diff) y llega a un bloqueo posterior.
+- Preexistente compartido: `php/nucleo/lib/toba_logger_ws.php` es identico en `v3.5.2` y en el candidato. El fallo viene del contexto de consola de la suite (sin request HTTP). El baseline lo alcanzaria igual al quitar su bloqueo de config. Pendiente: contexto de request para `rest_test_case` (no se edita el test ni el producto en esta entrega).
+- Hallazgo del runner: `php-unit.xml` con `<directory>.</directory>` ejecuta tambien los `*Test.php` sueltos de la rama candidato (`info/CatalogoItemsBaseTest.php`, `rest/ErroresContratoTest.php`, `rest/ContratoSwaggerTest.php`). Son scripts con exit code, no clases PHPUnit: PHPUnit los incluye, imprime `0 pruebas, 0 fallas` y sale 0, lo que enmascara el resultado. Por eso el runner pasa el directorio `rest/personas`. PHPUnit acepta un solo argumento de archivo o directorio.
+- `php/testing/` no existe en este repo. Los `*_test.php` sueltos listados en el bloque de pendientes no extienden TestCase y no se corrieron.
+
+Artefactos: `.artifacts/phpunit/20261204042047-1520874/` (`out-<lado>/phpunit.txt`, `out-<lado>/junit.xml`, `RESULTADOS.txt`). Sin lectura de frame: es un test de API, no hay captura visual.
 
 ## Pendiente
 
