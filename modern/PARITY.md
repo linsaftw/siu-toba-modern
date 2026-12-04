@@ -52,7 +52,41 @@ Clases, funciones, metodos y tablas apex: 0 verificados por paridad directa. La 
 
 Advertencia: el denominador incluye `vendor/` (3017 archivos PHP). Un porcentaje sobre el framework solo (`php/`, `proyectos/`, `www/`, `bin/`, `src/`) requiere un recorte por area que aun no se hizo.
 
+### 3.1 Denominador separado por area (2026-12-04, desde `symbols.json.counts` y `coverage.php_by_area`)
+
+Las cifras por area salen de `coverage.php_by_area` (clases+interfaces+traits+enums+anonimas, funciones y metodos; suman exactamente los totales de la tabla de arriba).
+
+| Area | Clases y tipos | Funciones | Metodos | Total |
+|---|---|---|---|---|
+| framework (`php/`, `proyectos/`, `www/`, `bin/`, `src/`) | 2899 | 146 | 14750 | 17795 |
+| vendor (`vendor/`, 3rd party) | 3069 | 250 | 20502 | 23821 |
+| modern (`modern/`) | 0 | 11 | 0 | 11 |
+| sin area (constantes 800, tablas apex 577, endpoints web 13, comandos CLI 11, proyectos+bin 18) | | | | 1419 |
+
+Control: 17795 + 23821 + 11 + 1419 = 43046 (igual al total de la seccion 3).
+
+Verificados (sin cambios en esta seccion; ver 3.2): endpoints web 13 y comandos CLI 11, ambos contados en la fila "sin area".
+- Sobre el total 43046: 24 / 43046 = 0.056%.
+- Sobre el denominador de framework mas sin area (sin vendor ni modern): 24 / 19214 = 0.12%.
+- Sobre vendor: 0 verificados (0 / 23821); vendor no es objetivo de paridad y no se reporta como porcentaje de producto.
+- Por simbolo en framework (clases, funciones, metodos): 0 verificados por paridad directa.
+
+### 3.2 Diferencial CLI ampliado (2026-12-04)
+
+- Corrida: `modern/diff/cli/run.sh` sobre el worktree `siu-toba-wt-integration` (rama `modernization/integration`, candidato con cambios sin commitear de esa sesion) contra `v3.5.2` (`git archive`). Imagen: `siu-toba-php83:local`. Bajo `.artifacts/heavy.lock`.
+- Artefactos: `.artifacts/cli-20261204T021219/` del worktree de integracion.
+- Casos: 47 (38 en `cases.tsv` antes de esta entrega, mas 9 nuevos). Resultado: 47 iguales, 0 distintos, exit 0 en ambos lados, 0 casos vacuos (sin "No se encuentra la carpeta de Toba").
+- Divergencias intencionales: ninguna en la CLI. Las dos divergencias intencionales (404 en REST) estan en REST, no en la CLI, y no se ejecutaron en esta corrida (ver 3.3).
+- Los casos cubren nombres validos de comando de primer nivel (`--help`) y entradas de nombre inexistente o inseguro. Los 11 simbolos CLI de `symbols.json` no se mapearon uno a uno: el conteo verificado de simbolos se mantiene en 11 (no se sube).
+
+### 3.3 REST y prueba de contrato de errores (2026-12-04)
+
+- `proyectos/toba_referencia/test/rest/ErroresContratoTest.php`: NOT_RUN. Requiere instalacion Toba creada y base de datos accesible (su cabecera lo indica). En el intento de 3.5.2 la instalacion interactiva termino por EOF (`.artifacts/3.5.2/06-install.log`), asi que no se pudo levantar la instancia en esta entrega.
+- `php -l` PASS sobre `php/nucleo/lib/toba_rest.php`, `recurso_deportes.php` y `ErroresContratoTest.php` (imagen `siu-toba-php83:local`).
+- Desviaciones intencionales registradas en `MODIFICACIONES.md` (seccion 2026-12-04): persona inexistente 200 a 404; ruta inexistente 500 a 404. No se cuentan como paridad identica.
+
 ## Pendiente
 
 - Esquema, auth y personalizacion contra candidato: NOT_RUN.
+- REST y `ErroresContratoTest.php` contra instalacion real: NOT_RUN (ver 3.3).
 - Verificacion por simbolo: mapear tests y artefactos a simbolos de `symbols.json`.

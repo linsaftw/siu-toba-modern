@@ -48,3 +48,10 @@ Todos los errores de la suite aparecen identicos en base (6219e6127) e integraci
 - Las fallas de la suite son preexistentes en el baseline (tests y mocks que referencian clases o archivos que ya no existen) y se mantienen identicas en candidato.
 - No se debilito ni se borro ningun test. No se toco `php/3ros/`.
 - Riesgo registrado: el diferencial de `unit` no es un gate (categorias con 0/0 casos en el diferencial, exit 1 en ambos lados). La paridad de la suite se mide con `baseline.sh` (ver PARITY.md).
+
+## Entrega 2026-12-04: contrato de errores REST (desviacion intencional, no paridad)
+
+- Cambios en el candidato (sin commit al cerrar esta entrada, ver MODIFICACIONES.md): `php/nucleo/lib/toba_rest.php` (ruteador que traduce "No se encuentra el ..." a 404) y `proyectos/toba_referencia/php/rest/personas/deportes/recurso_deportes.php` (persona inexistente a 404).
+- Estas dos rutas responden distinto del baseline v3.5.2 (200 y 500). Se registran como **divergencia intencional** segun contratos-api.md seccion 5. No cuentan como paridad identica.
+- Diferencial CLI (`modern/diff/cli/run.sh`, 47 casos, corrida 20261204T021219): 47 iguales, 0 divergencias, 0 regresiones. No cubre REST.
+- `ErroresContratoTest.php`: NOT_RUN (requiere instalacion y base; ver PARITY.md 3.3). Sin lectura de frame ni de respuesta HTTP real en esta entrega.
