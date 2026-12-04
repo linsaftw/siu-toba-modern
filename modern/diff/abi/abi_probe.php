@@ -1,0 +1,112 @@
+<?php
+// Sonda de ABI PHP: carga UN archivo del arbol y vuelca las firmas publicas de lo que declara.
+// Uso: php abi_probe.php <raiz_montada> <ruta_relativa>
+// Salida: JSON canonico (claves ordenadas) con clases, interfaces, traits y funciones declaradas en ese archivo.
+// Solo firmas (nombres, visibilidad, tipos, opcionales, defaults escalares). No incluye numeros de linea ni cuerpos.
+// Sin efectos de red ni escritura: se ejecuta con --network none y la raiz montada en solo lectura.
+declare(strict_types=0);
+error_reporting(E_ALL);
+
+$raiz = rtrim($argv[1] ?? '', '/');
+$rel = ltrim($argv[2] ?? '', '/');
+$ruta = $raiz . '/' . $rel;
+
+if (!is_file($ruta)) {
+	echo json_encode(['archivo' => $rel, 'estado' => 'AUSENTE'], JSON_UNESCAPED_SLASHES), "\n";
+	exit(0);
+}
+
+// Precargas opcionales (argv[3..]): clases base que el archivo necesita; no se reportan.
+foreach (array_slice($argv, 3) as $pre) {
+	require_once $raiz . '/' . ltrim($pre, '/');
+}
+$antes_c = get_declared_classes();
+$antes_i = get_declared_interfaces();
+$antes_t = get_declared_traits();
+$antes_f = get_defined_functions()['user'];
+
+require_once $ruta;
+
+$real = realpath($ruta);
+$valor = function ($v) {
+	if (is_scalar($v) || $v === null) {
+		return $v;
+	}
+	if (is_array($v)) {
+		return array_map(fn ($x) => is_scalar($x) || $x === null ? $x : gettype($x), $v);
+	}
+	return gettype($v);
+};
+$param = function (ReflectionParameter $p) use ($valor) {
+	$d = ['nombre' => $p->getName(), 'tipo' => $p->getType() ? (string) $p->getType() : null,
+		'opcional' => $p->isOptional(), 'por_referencia' => $p->isPassedByReference(),
+		'variadico' => $p->isVariadic()];
+	if ($p->isDefaultValueAvailable()) {
+		if ($p->isDefaultValueConstant()) {
+			$d['default'] = 'const:' . $p->getDefaultValueConstantName();
+		} else {
+			$d['default'] = $valor($p->getDefaultValue());
+		}
+	}
+	return $d;
+};
+$metodo = function (ReflectionMethod $m) use ($param) {
+	$params = array_map($param, $m->getParameters());
+	return ['nombre' => $m->getName(), 'visibilidad' => $m->isPrivate() ? 'private' : ($m->isProtected() ? 'protected' : 'public'),
+		'static' => $m->isStatic(), 'abstract' => $m->isAbstract(), 'final' => $m->isFinal(),
+		'retorno' => $m->getReturnType() ? (string) $m->getReturnType() : null, 'parametros' => $params];
+};
+$clase = function (ReflectionClass $rc) use ($metodo, $valor) {
+	$n = $rc->getName();
+	$metodos = [];
+	foreach ($rc->getMethods() as $m) {
+		if ($m->getDeclaringClass()->getName() === $n) {
+			$metodos[] = $metodo($m);
+		}
+	}
+	$props = [];
+	$defaults = $rc->getDefaultProperties();
+	foreach ($rc->getProperties() as $pr) {
+		if ($pr->getDeclaringClass()->getName() !== $n) {
+			continue;
+		}
+		$props[] = ['nombre' => $pr->getName(), 'visibilidad' => $pr->isPrivate() ? 'private' : ($pr->isProtected() ? 'protected' : 'public'),
+			'static' => $pr->isStatic(), 'tipo' => $pr->getType() ? (string) $pr->getType() : null,
+			'default' => array_key_exists($pr->getName(), $defaults) ? $valor($defaults[$pr->getName()]) : null];
+	}
+	$consts = [];
+	foreach ($rc->getReflectionConstants() as $c) {
+		if ($c->getDeclaringClass()->getName() === $n) {
+			$consts[] = ['nombre' => $c->getName(), 'valor' => $valor($c->getValue())];
+		}
+	}
+	return ['nombre' => $n, 'tipo' => $rc->isInterface() ? 'interface' : ($rc->isTrait() ? 'trait' : ($rc->isEnum() ? 'enum' : 'class')),
+		'abstract' => $rc->isAbstract(), 'final' => $rc->isFinal(),
+		'padre' => $rc->getParentClass() ? $rc->getParentClass()->getName() : null,
+		'interfaces' => array_values(array_diff($rc->getInterfaceNames(), $rc->getParentClass() ? $rc->getParentClass()->getInterfaceNames() : [])),
+		'constantes' => $consts, 'propiedades' => $props, 'metodos' => $metodos];
+};
+
+$resultado = ['archivo' => $rel, 'estado' => 'OK', 'clases' => [], 'funciones' => []];
+$nuevas = array_merge(
+	array_diff(get_declared_classes(), $antes_c),
+	array_diff(get_declared_interfaces(), $antes_i),
+	array_diff(get_declared_traits(), $antes_t)
+);
+foreach ($nuevas as $nombre) {
+	$rc = new ReflectionClass($nombre);
+	if ($rc->getFileName() === $real) {
+		$resultado['clases'][] = $clase($rc);
+	}
+}
+foreach (array_diff(get_defined_functions()['user'], $antes_f) as $fn) {
+	$rf = new ReflectionFunction($fn);
+	if ($rf->getFileName() === $real) {
+		$resultado['funciones'][] = ['nombre' => $fn,
+			'retorno' => $rf->getReturnType() ? (string) $rf->getReturnType() : null,
+			'parametros' => array_map($param, $rf->getParameters())];
+	}
+}
+usort($resultado['clases'], fn ($a, $b) => strcmp($a['nombre'], $b['nombre']));
+usort($resultado['funciones'], fn ($a, $b) => strcmp($a['nombre'], $b['nombre']));
+echo json_encode($resultado, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), "\n";

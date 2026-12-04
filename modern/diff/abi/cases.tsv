@@ -1,0 +1,8 @@
+nucleo_toba_nucleo	php/nucleo/toba_nucleo.php	
+lib_toba_manejador_archivos	php/lib/toba_manejador_archivos.php	
+lib_toba_ini	php/lib/toba_ini.php	
+nucleo_toba_rest	php/nucleo/lib/toba_rest.php	
+sesion_handler_base	php/nucleo/lib/session_handlers/toba_session_handler.php	
+sesion_handler_files	php/nucleo/lib/session_handlers/toba_session_files_handler.php	php/nucleo/lib/session_handlers/toba_session_handler.php
+sesion_handler_memcached	php/nucleo/lib/session_handlers/toba_session_memcached_handler.php	php/nucleo/lib/session_handlers/toba_session_handler.php
+nucleo_firma_digital	php/nucleo/lib/toba_firma_digital.php	

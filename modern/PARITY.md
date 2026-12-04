@@ -102,6 +102,29 @@ Verificados (sin cambios en esta seccion; ver 3.2): endpoints web 13 y comandos 
 - `personas/recurso_personasTest.php`, `personas/deportes/recurso_deportesTest.php`, `personas/juegos_de_mesa/recurso_juegos_de_mesaTest.php`: NOT_RUN. Heredan `PHPUnit_Framework_TestCase` (`nucleo/lib/rest/rest_test_case.php`) y no hay PHPUnit en `vendor/` (`vendor/bin` solo tiene lint) ni en la imagen `siu-toba-baseline:3.5.2`. Pendiente: runner PHPUnit 4/5 en un contenedor propio, sin tocar `composer.lock`.
 - Corpus nuevo de metadatos/sesion/CLI: NOT_RUN en esta entrega (no se agregaron casos).
 
+### 3.4 Corpus ampliado ABI, sesiones (2026-12-04, iteracion 2)
+
+Antes (corte 3.3): 24 simbolos verificados (11 CLI + 13 endpoints) sobre 43046; 24 / 19214 sin vendor = 0.12%.
+
+- ABI PHP (`modern/diff/abi/run.sh`, sonda `abi_probe.php`): 8 casos, cada uno carga UN archivo del nucleo en baseline `v3.5.2` (`acb20a865`) y candidato `HEAD` (`50376ffc4`, `git archive`) en `siu-toba-php83:local`, `--network none`, raiz en solo lectura. Vuelca firmas publicas (clases, metodos, propiedades, constantes, funciones, tipos, defaults escalares), canonicas con `jq -S`. Artefactos: `.artifacts/abi/20261204034649-1231706/` (worktree de integracion). Bajo `.artifacts/heavy.lock`.
+  - Identicos (7): `toba_nucleo`, `toba_manejador_archivos`, `toba_ini` (`php/lib/toba_ini.php`), `toba_rest`, `toba_session_files_handler`, `toba_session_memcached_handler`, `toba_firma_digital`.
+  - DISTINTO (1): `toba_session_handler`. El candidato agrega el metodo protegido `get_security_settings()` y la propiedad protegida `hardened_settings`. Clasificacion: divergencia intencional, documentada en `MODIFICACIONES.md` (perfil `TOBA_SESSION_PROFILE=hardened`, commits `8ce3d7da1` y `585dcacca`). Son aditivos y no cambian firmas existentes. El caso por defecto sigue igual en sesiones (ver abajo).
+  - Regresiones de ABI: 0.
+  - Primera corrida: `session_handler_files` y `session_handler_memcached` daban `Class "toba_session_handler" not found` (falla de carga, no de ABI). Se corrigio con precargas (`pre` en `cases.tsv`), no con cambios de codigo.
+- Sesiones: `php/testing/seguridad/run_docker.sh` (baseline `v3.5.2` vs fork, `php:8.3-cli`) bajo `flock .artifacts/heavy.lock`: 6 de 6 checks OK (CLI y HTTP por defecto identicos al baseline; perfil `hardened` con HttpOnly y SameSite=Lax, Secure solo en HTTPS; seteo individual SameSite=None sin HttpOnly). Artefactos: `.artifacts/seguridad-flock-*/out` del worktree de integracion.
+- Simbolos verificados por firma identica en esta entrega: 7 clases y 101 metodos (propiedades 16 y constantes 1 se reportan aparte; no entran en el denominador de `symbols.json`). Clases: 7 de 5968 (filas "clases y tipos"; los 7 archivos estan en `php/` y `php/lib/`, area framework). Metodos: 101 de 35252 (fila "metodos").
+- Nuevo total verificado: 24 + 7 + 101 = **132**.
+  - Sobre 43046: 132 / 43046 = **0.307%** (antes 0.056%).
+  - Sobre framework mas sin area (19214, sin vendor ni modern): 132 / 19214 = **0.687%** (antes 0.12%).
+  - Vendor: 0 verificados (0 / 23821), igual que antes.
+- Mapeo caso -> simbolos (clases / metodos): toba_nucleo 1/39; toba_manejador_archivos 1/20; toba_ini 1/13; toba_rest 1/18; toba_session_files_handler 1/1; toba_session_memcached_handler 1/0; toba_firma_digital 1/10. `toba_session_handler` (DISTINTO) no suma.
+- Nota de denominador: el 0.687% sin vendor asume que los 132 simbolos estan dentro de framework mas sin area (19214); los 7 archivos son framework, asi que la cuenta es consistente. Pero el 19214 ya incluye las 1419 unidades "sin area" (constantes, tablas, endpoints, CLI), y los 24 simbolos previos (CLI y endpoints) estan ahi, por lo que la comparacion se mantiene.
+
+NOT_RUN en esta entrega (con motivo):
+- CLI con subcomandos nuevos: no se agregaron casos (la bateria de 47 casos de `modern/diff/cli/` sigue igual y no se identificaron subcomandos nuevos sin cubrir).
+- Fingerprint SQL/esquema tras instalacion no interactiva baseline vs candidato (`modern/dropin/run.sh`): NOT_RUN. Costo de Postgres y suites por caso; pendiente con `CASES="sin_override"`.
+- PHPUnit REST de `proyectos/toba_referencia` (`personas/*Test.php`): NOT_RUN. Requiere PHPUnit 4/5 en una imagen propia, no instalado en esta entrega.
+
 ## Pendiente
 
 - Esquema, auth y personalizacion contra candidato: NOT_RUN.
