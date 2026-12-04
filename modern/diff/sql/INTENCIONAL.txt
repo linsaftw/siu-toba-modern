@@ -1,0 +1,5 @@
+# Patrones (regex extendida, uno por linea) de divergencia SQL intencional baseline v3.5.2 vs candidato.
+# Cada linea distinta del diferencial se compara con estos patrones; las que no casen son REGRESION.
+# Formato de la linea etiquetada: "<seccion>\t<contenido>". Agregar un patron exige justificacion
+# y referencia (commit o entrada de MODIFICACIONES.md) en la entrada de PARITY.md.
+# Vacio a la fecha: el DDL de php/modelo/ddl no cambia entre v3.5.2 y HEAD (git diff --name-only).

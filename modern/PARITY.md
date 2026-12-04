@@ -150,8 +150,35 @@ Clasificacion:
 
 Artefactos: `.artifacts/phpunit/20261204042047-1520874/` (`out-<lado>/phpunit.txt`, `out-<lado>/junit.xml`, `RESULTADOS.txt`). Sin lectura de frame: es un test de API, no hay captura visual.
 
+### 3.5 Fingerprint SQL/esquema, baseline v3.5.2 vs candidato (2026-12-04)
+
+- Script: `modern/diff/sql/run.sh` (versionado en este commit). Corrida final `20261204042531-1566104`, salida `.artifacts/sqldiff/20261204042531-1566104/` del worktree `siu-toba-wt-integration` (`RESULTADOS.txt`, `diff-A.txt`, `diff-B.txt`).
+- Lados: baseline `v3.5.2` (`acb20a865`) y candidato `HEAD` del worktree `siu-toba-wt-integration` (`50376ffc4`, rama `modernization/integration`). No es el HEAD de este repo (`d55c05530`, `modernization/harness-compat`). `composer.lock` identico en ambos (sha256). Sin cambios en `php/modelo/ddl` entre `v3.5.2` y el candidato.
+- Postgres 18 propio `toba-sqldiff-pg-20261204042531-1566104` en `127.0.0.1:7742`, borrado al salir (trap). Imagen PHP del instalador: `siu-toba-baseline:3.5.2`. Bajo `.artifacts/heavy.lock` (`flock -w 1800`).
+- Fingerprint por seccion: `pg_dump -s` normalizado (sin cabeceras de fecha ni `\restrict`), conteo y md5 de filas por tabla, secuencias, relacl, indices y constraints.
+- Normalizacion (no oculta datos): se excluyen del md5 de filas las columnas `timestamp` (`creacion`, `validez`: `DEFAULT current_timestamp` / `now()`) y `apex_usuario.clave` (hash `toba_hash` con sal de `random_bytes(16)`, distinta en cada instalacion por diseno). Las columnas excluidas se listan en el fingerprint (`# columnas excluidas del md5`) y se comparan sus nombres.
+- Corridas descartadas, para trazabilidad: `20261204042308-1538769` (sin normalizar; 6 lineas distintas en `apex_instancia`, `apex_revision`, `apex_usuario`: timestamps) y `20261204042417-1552031` (con timestamps normalizados; 2 lineas distintas en `apex_usuario`: el hash de `clave`). Ambas se clasificaron como REGRESION por el script hasta que se identifico la causa.
+
+Resultado de la corrida final (`VEREDICTO`):
+
+| Fase | Alcance | Fingerprint base = candidato | Lineas distintas | Veredicto |
+|---|---|---|---|---|
+| A | DDL `php/modelo/ddl` (`pgsql_a*`, `pgsql_t*`, LATIN1) + fixture sintetico, esquema `public` | `d5224e36...` | 0 | IDENTICO |
+| B | `bin/toba instalacion instalar` no interactivo + `proyecto cargar -p toba_referencia`, esquema `desarrollo` | `ebda3f37...` | 0 | IDENTICO |
+
+Metricas de esquema (base y candidato iguales):
+- A (public): 136 tablas, 1297 columnas, 155 indices, 904 constraints, 55 secuencias, 7 filas (filas en tablas con datos del fixture).
+- B (desarrollo): 122 tablas, 1215 columnas, 139 indices, 830 constraints, 46 secuencias, 952 tablas con md5 de filas, 9076 filas. Proyectos cargados: `toba`, `toba_editor`, `toba_referencia`, `toba_usuarios`.
+- Gates: instalacion y `proyecto cargar` con exit 0 y sin `ERROR` en log; `apex_proyecto` presente en ambos lados.
+
+Denominador y clasificacion:
+- Denominador SQL: objetos del esquema que genera el DDL del framework (A y B). `vendor/` (23821 unidades PHP) y `php/3ros/` no tienen objetos de base de datos propios: 0 objetos SQL de vendor/3ros comparados (0 / 0).
+- Los objetos de esquema no se suman a los 132 simbolos PHP verificados de 3.4 (son otra unidad y mezclarlas inflaria el porcentaje). Porcentaje PHP sin cambio.
+- Clasificacion: IDENTICO en A y B. Divergencia intencional: 0 (`modern/diff/sql/INTENCIONAL.txt` sin patrones, porque no hay diferencias que justificar). Regresiones: 0.
+- Limite: la igualdad de `apex_usuario.clave` no se verifica a nivel byte. Se verifica que el archivo `toba_hash.php` es identico y que la sal es aleatoria. Verificar que ambos hashes validan la misma contrasena queda NOT_RUN.
+
 ## Pendiente
 
-- Esquema, auth y personalizacion contra candidato: NOT_RUN.
+- Esquema: hecho (3.5). Auth y personalizacion contra candidato: NOT_RUN.
 - `ErroresContratoTest.php` contra instalacion real: ejecutado (ver 3.3). REST completo: ContratoSwaggerTest y los tres `recurso_*Test` NOT_RUN (ver 3.3.1).
 - Verificacion por simbolo: mapear tests y artefactos a simbolos de `symbols.json`.
