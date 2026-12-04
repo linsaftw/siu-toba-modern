@@ -151,3 +151,8 @@ Base: `v3.5.2` del fork SIU-Toba. Licencia de estos cambios: la del proyecto (`l
 - Cambio: se agrega el metodo estatico `get_descripcion_caso($clase)` y `get_archivos()` lo usa en lugar de `call_user_func(array($clase, 'get_descripcion'))`. Si `get_descripcion` es estatico se invoca tal cual; si no, se invoca sobre `new $clase()` (sin argumentos).
 - Motivo: en PHP 8.x `call_user_func` sobre un metodo no estatico lanza `Error`. El baseline (v3.5.2) falla al listar casos de prueba cuyo `get_descripcion` no es estatico.
 - Efecto: aditivo en firmas (ABI: solo se agrega `get_descripcion_caso`; ningun simbolo del baseline se quita ni cambia). Divergencia de comportamiento: la lista de casos deja de fallar en PHP 8.x para metodos no estaticos.
+
+### php/consola/consola.php y php/consola/comandos/comando_instalacion.php — EOF de stdin y cast de `-d` (divergencia de comportamiento)
+- Cambio: cuando stdin llega a EOF durante una pregunta interactiva, la consola termina con exit 1 en lugar de aceptar el valor por defecto; el valor de `-d` se castea a numerico.
+- Motivo: sin TTY el baseline (v3.5.2) toma el default y sigue, lo que enmascara instalaciones incompletas en CI. Ahora falla de forma explicita.
+- Efecto: ABI sin cambios. Comportamiento distinto solo sin TTY y sin `--no-interactive`; con `--no-interactive` es igual al baseline. Prueba: `modern/diff/cli/eof_stdin_test.sh`.
