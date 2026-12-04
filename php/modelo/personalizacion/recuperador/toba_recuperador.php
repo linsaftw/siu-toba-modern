@@ -8,6 +8,7 @@
  */
 abstract class toba_recuperador {
 	protected $db;
+	protected $proyecto;
 	protected $schema_a;
 	protected $schema_b;
 	/**

@@ -16,6 +16,7 @@ class toba_vista_xslfo
     protected $tipo_salida = 'application/pdf';
 	protected $fop;
 	protected $xsl_proyecto;
+	public $texto_pie;
 	protected $xml;
 	protected $objetos = array();
 	protected $temp_salida;

@@ -9,6 +9,7 @@
 abstract class toba_solicitud
 {
 	protected $id;								//ID de la solicitud	
+	protected $zona;
 	protected $info;							//Propiedeades	de	la	solicitud extraidas de la base
 	protected $info_objetos;						//Informacion sobre los	objetos asociados	al	item
 	protected $indice_objetos;					//Indice	de	objetos asociados	por CLASE

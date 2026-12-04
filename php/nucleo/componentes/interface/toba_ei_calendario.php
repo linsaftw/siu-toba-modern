@@ -364,6 +364,8 @@ class toba_ei_calendario extends toba_ei
  */
 class calendario //extends activecalendar
 {
+	public $eventID;
+	public $eventUrl;
 	/*
 	********************************************************************************
 	You can change below the month and day names, according to your language

@@ -7,6 +7,7 @@ class toba_imagen_captcha_empty
 {
     protected $image_width;
     protected $image_height;
+    public $display_value;
     protected $line_color;
     protected $text_color;    
     

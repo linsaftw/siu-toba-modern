@@ -3,6 +3,7 @@
 class toba_catalogo_items_base 
 {
 	protected $proyecto;
+	public $raices_de_objeto;
 	protected $carpeta_inicial;
 	protected $items = array();
 	protected $items_ordenados = array();
