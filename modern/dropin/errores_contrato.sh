@@ -8,6 +8,7 @@
 # Pesado: flock sobre .artifacts/heavy.lock del repo.
 # Uso: modern/dropin/errores_contrato.sh
 #      BASELINE_TAG=v3.5.2 CANDIDATE_REF=2b2113442 PG_PORT=7741 modern/dropin/errores_contrato.sh
+#      TEST_REL=proyectos/toba_referencia/test/rest/ContratoSwaggerTest.php modern/dropin/errores_contrato.sh
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 FORK="$(cd "$HERE/../.." && pwd)"
@@ -20,7 +21,7 @@ RUN_ID="$(date +%Y%m%d%H%M%S)-$$"
 PG_NAME="toba-errc-pg-$RUN_ID"
 WORK="$FORK/.artifacts/errcontrato/$RUN_ID"
 RESULT="$WORK/RESULTADOS.txt"
-TEST_REL="proyectos/toba_referencia/test/rest/ErroresContratoTest.php"
+TEST_REL="${TEST_REL:-proyectos/toba_referencia/test/rest/ErroresContratoTest.php}"
 mkdir -p "$FORK/.artifacts" "$WORK"
 exec 9>"$FORK/.artifacts/heavy.lock"
 flock 9
