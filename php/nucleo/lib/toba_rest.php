@@ -175,7 +175,8 @@ class toba_rest
 	protected function get_metodos_autenticacion()
 	{
 		$conf = $this->get_conf();
-		$autenticaciones = explode(',', str_replace(' ', '', $conf->get('autenticacion', null, 'basic')));
+		//El default ('basic') solo aplica si el parametro es opcional: con obligatorio=true toba_ini lanza error
+		$autenticaciones = explode(',', str_replace(' ', '', $conf->get('autenticacion', null, 'basic', false)));
 
 		// jwt y oauth usan el mismo header
 		if (in_array('jwt', $autenticaciones) && in_array('oauth', $autenticaciones)){

@@ -96,7 +96,7 @@ class toba_http
 	static function get_nombre_servidor()
 	{
 		$srv_name = self::get_config('SERVER_NAME');					//Igual a HTTP_HOST si no esta forzando UseCanonicalName pero escapado minimamente
-		$nombre = htmlentities($srv_name, ENT_QUOTES, 'UTF-8');			//Se debe usar UseCanonicalName junto con esta variable en la config del webserver
+		$nombre = htmlentities((string) $srv_name, ENT_QUOTES, 'UTF-8');			//Se debe usar UseCanonicalName junto con esta variable en la config del webserver
 		$puerto = self::get_puerto();									//Se debe usar UseCanonicalPhysicalPort  On para obtener el puerto real del webserver, sino es un nro cualquiera
 		if (null !== $puerto && trim($puerto) != '' && $puerto != '80' && $puerto != '443') {
 			$nombre .= ':'. $puerto;
