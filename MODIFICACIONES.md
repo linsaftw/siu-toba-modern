@@ -155,4 +155,4 @@ Base: `v3.5.2` del fork SIU-Toba. Licencia de estos cambios: la del proyecto (`l
 ### php/consola/consola.php y php/consola/comandos/comando_instalacion.php — EOF de stdin y cast de `-d` (divergencia de comportamiento)
 - Cambio: cuando stdin llega a EOF durante una pregunta interactiva, la consola termina con exit 1 en lugar de aceptar el valor por defecto; el valor de `-d` se castea a numerico.
 - Motivo: sin TTY el baseline (v3.5.2) toma el default y sigue, lo que enmascara instalaciones incompletas en CI. Ahora falla de forma explicita.
-- Efecto: ABI sin cambios. Comportamiento distinto solo sin TTY y sin `--no-interactive`; con `--no-interactive` es igual al baseline. Prueba: `modern/diff/cli/eof_stdin_test.sh`.
+- Efecto: ABI sin cambios. Comportamiento distinto solo sin TTY y sin `--no-interactive`; el efecto con `--no-interactive` NO esta verificado. Prueba: `modern/diff/cli/eof_stdin_test.sh`.
