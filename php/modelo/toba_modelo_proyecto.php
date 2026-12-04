@@ -2,7 +2,8 @@
 
 use SIUToba\rest\rest;
 
-require_once('toba_modelo_mocks_rest.php');
+// Las clases mock (mock_autenticador, mock_request) se cargan por toba_autoload al usarse:
+// un require aca fallaba al cargar el instalador (la clase base de REST aun no estaba disponible por composer).
 
 /**
  * Clase que representa el proyecto

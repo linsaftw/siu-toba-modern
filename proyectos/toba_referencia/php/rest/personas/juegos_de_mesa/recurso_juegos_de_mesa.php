@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 use SIUToba\rest\lib\rest_hidratador;
 use SIUToba\rest\rest;
@@ -10,7 +11,7 @@ use SIUToba\rest\rest;
 class recurso_juegos_de_mesa implements SIUToba\rest\lib\modelable
 {
 
-	public static function _get_modelos()
+	public static function _get_modelos(): array
 	{
 		return $models = array(
 			'Juego' => array(
@@ -30,7 +31,7 @@ class recurso_juegos_de_mesa implements SIUToba\rest\lib\modelable
 	 * @responses 200 array {"$ref":"Juego"}
      * @responses 404 No se pudo encontrar a la persona
      */
-    function get_list($id_persona)
+    function get_list($id_persona): void
     {
 		$juegos_mesa = modelo_persona::get_juegos($id_persona, 1);
 		if ($juegos_mesa && !empty($juegos_mesa)) {
