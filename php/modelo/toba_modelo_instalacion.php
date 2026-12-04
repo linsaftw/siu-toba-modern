@@ -461,8 +461,8 @@ class toba_modelo_instalacion extends toba_modelo_elemento
 	{
 		self::crear_directorio();
 		self::actualizar_version( toba_modelo_instalacion::get_version_actual() );
-		$apex_clave_get = md5(uniqid(rand(), true));
-		$apex_clave_db = md5(uniqid(rand(), true));
+		$apex_clave_get = bin2hex(random_bytes(16));
+		$apex_clave_db = bin2hex(random_bytes(16));
 		$editor = toba_manejador_archivos::es_windows() ? 'start' : '';
 		self::crear_info_basica( $apex_clave_get, $apex_clave_db, $id_grupo_desarrollo, $editor, $alias_nucleo, $nombre, $es_produccion);
 		copy(toba_dir(). '/php/modelo/var/smtp.ini',	self::dir_base().'/smtp.ini');
@@ -482,7 +482,7 @@ class toba_modelo_instalacion extends toba_modelo_elemento
 		//Se genera archivo configuracion openssl
 		$template = file_get_contents(toba_dir(). '/php/modelo/var/openssl.ini');
 		$editor = new toba_editor_texto();
-		$editor->agregar_sustitucion( '|__password__|', md5(uniqid(rand(), true)));
+		$editor->agregar_sustitucion( '|__password__|', bin2hex(random_bytes(16)));
 		$salida = $editor->procesar( $template );
 		file_put_contents(self::dir_base().'/openssl.ini', $salida);
 

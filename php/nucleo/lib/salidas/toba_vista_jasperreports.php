@@ -237,7 +237,7 @@ class toba_vista_jasperreports
 	function set_xml($xml, $xpath_data_search = null) 
 	{
 		//Creo un archivo XML  para guardar el contenido
-		$nombre = toba::proyecto()->get_path_temp().'/'.md5(uniqid(time()));
+		$nombre = toba::proyecto()->get_path_temp().'/'.bin2hex(random_bytes(16));
 		toba_manejador_archivos::crear_archivo_con_datos($nombre, $xml);
 		$this->xml_path = $nombre;
 		
