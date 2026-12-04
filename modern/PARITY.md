@@ -2,6 +2,18 @@
 
 Fecha: 2026-12-03. Baseline: `6219e6127` (v3.5.2 + compat) y v3.4.3 (`e7efa797e`, con parche de compat sin commit). Candidato: `modernization/integration` = `2b2113442` (HEAD del worktree `siu-toba-wt-integration`, 2026-12-04; el valor anterior `191fb6547` queda obsoleto).
 
+## 0. Resumen vigente (2026-12-04, iteracion 4: recalculo)
+
+Candidato de esta entrega: `modernization/integration` HEAD `a2ca592b7`. Baseline: `v3.5.2` = `acb20a865`. Esta seccion reemplaza las cifras de 3.4 y 3.6 (ver 3.7).
+
+- Paridad ABI = **igualdad de firmas publicas** (clases, metodos, propiedades, constantes, funciones, tipos, defaults). **No es paridad de comportamiento**: no mide cuerpos de metodos, efectos en BD ni salidas HTTP.
+- Firmas verificadas en archivos con cambio real de bytes entre v3.5.2 y el candidato: **16 clases y 382 metodos** (18 archivos evaluados). Firmas quitadas o cambiadas: **0**. Firmas agregadas: 29 (aditivo).
+- Porcentaje sobre el framework propio (`php/` sin `php/3ros`: 605 clases y 6554 metodos = 7159): **398 / 7159 = 5.56%**.
+- Porcentaje sobre el total de `symbols.json` (43046, incluye vendor y 3ros): **422 / 43046 = 0.98%** (422 = 398 + 24 de CLI 11 y endpoints 13 de 3.3).
+- `php/3ros` (242 clases, 2137 metodos): 0 verificados. Cero archivos cambiados entre tag y candidato; no es objetivo de paridad de producto.
+- `vendor/` (3069 clases, 20502 metodos): 0 verificados. Mismo arbol en ambos lados; no es objetivo de paridad de producto.
+- CLI, 5 casos nuevos c12 a c16 (seccion 3.7.2): **5/5 iguales** (exit, stderr y stdout salvo la linea de tiempo).
+
 ## 1. Suite upstream (`modern/scripts/baseline.sh`, categorias y `todas`)
 
 Fuente: lineas `Test cases run: X/Y, Passes, Failures, Exceptions` de `.artifacts/<tag>/07-<cat>.log`.
@@ -185,7 +197,9 @@ Denominador y clasificacion:
 - Clasificacion: IDENTICO en A y B. Divergencia intencional: 0 (`modern/diff/sql/INTENCIONAL.txt` sin patrones, porque no hay diferencias que justificar). Regresiones: 0.
 - Limite: la igualdad de `apex_usuario.clave` no se verifica a nivel byte. Se verifica que el archivo `toba_hash.php` es identico y que la sal es aleatoria. Verificar que ambos hashes validan la misma contrasena queda NOT_RUN.
 
-### 3.6 Corpus completo ABI, php/nucleo + php/lib + php/modelo (2026-12-04, iteracion 3)
+### 3.6 Corpus completo ABI, php/nucleo + php/lib + php/modelo (2026-12-04, iteracion 3) — SUPERSEDIDO por 3.7
+
+> SUPERSEDIDO por 3.7. Las cifras de esta seccion (6076 "verificados", 14.12%, 31.62%, 36.09%) contaban como verificados los archivos sin cambio de bytes entre v3.5.2 y el candidato. Esos archivos son identicos por construccion y no son evidencia de paridad. Se conservan solo como trazabilidad.
 
 Antes (corte 3.4): 132 simbolos verificados sobre 43046 (0.307%); 132 / 19214 sin vendor (0.687%).
 
@@ -220,8 +234,68 @@ Antes (corte 3.4): 132 simbolos verificados sobre 43046 (0.307%); 132 / 19214 si
 - Agregados 5 casos a `modern/diff/battery/cli.tsv`: c12 `base --help`, c13 `base`, c14 `doc`, c15 `toba`, c16 `comando_inexistente`.
 - **NOT_RUN**: la bateria CLI corre solo dentro de `side.sh` (PostgreSQL propio, `composer install`, instalacion completa). No se ejecuto en esta entrega. Los casos no suman a verificados.
 
+### 3.7 Recalculo ABI y CLI c12-c16 (2026-12-04, iteracion 4)
+
+#### 3.7.1 ABI: corpus de 3501 casos (`modern/diff/abi/run.sh`, `cases_full.tsv`)
+
+- Candidato `a2ca592b7` (HEAD de `siu-toba-wt-integration`, rama `modernization/integration`); baseline `v3.5.2` = `acb20a865`. Sonda `abi_probe.php` con `classmap.sh` (arbol propio y `vendor/` del lock). Imagen `siu-toba-php83:local`, `--network none`, raiz en solo lectura, bajo `flock .artifacts/heavy.lock`.
+- Alcance del corpus: `php/nucleo` 212 archivos, `php/lib` 48, `php/modelo` 202, `php/3ros` 155, `vendor/` 2884. Total 3501.
+- Ejecucion en 12 tandas de 300 casos (la ultima 201) para no pasar el limite de 590 s. Corridas validas en `siu-toba-wt-integration/.artifacts/abi/`: `20261204102158-322494`, `…103317-578640`, `…103644-653171`, `…104007-728477`, `…104304-799429`, `…104554-869819`, `…104834-936320`, `…105056-999012`, `…105405-1068460`, `…105722-1139498`, `…105957-1205420`, `…110306-1274261`. Las corridas `…102444`, `…102734`, `…103024` quedaron incompletas (timeout 170 s de la primera pasada) y no se usan.
+- Clasificacion (`run.sh` + `diff_firmas.sh`):
+
+| Clasificacion | Casos | Nota |
+|---|---|---|
+| identico (JSON igual en ambos lados) | 1700 | ver 3.7.3 sobre que significa "igual" |
+| aditivo (JSON distinto, 0 firmas quitadas) | 12 | 8 en `php/nucleo`, 4 en `php/modelo`; 3 son clases nuevas del candidato (`DI\Contenedor`, `DI\ErrorContenedor`, `cargador`) |
+| quitado_o_cambiado | 0 | regresion de ABI: ninguna |
+| ambos_fallan_igual (la sonda no carga el archivo en ninguno de los dos lados) | 1782 | 1720 clase/interfaz/trait no encontrada; 17 sintaxis PHP 8 (`{}` para offset); 15 include ausente; 30 otros |
+| DISTINTO sin JSON | 7 | 6 ejemplos de `vendor/rospdf` (salida no determinista: `CreationDate`, color aleatorio, nombre temporal de imagen, compresion); 1 `toba_modelo_proyecto`: base falla al cargar (`SIUToba\rest\seguridad\proveedor_autenticacion` no encontrada), candidato carga (arreglo del candidato) |
+
+- Total: 1700 + 12 + 0 + 1782 + 7 = 3501.
+- Por alcance (identico / aditivo / ambos fallan / DISTINTO sin JSON): `php/nucleo` 194 / 8 / 10 / 0; `php/lib` 47 / 0 / 1 / 0; `php/modelo` 196 / 4 / 1 / 1; `php/3ros` 101 / 0 / 54 / 0; `vendor/` 1162 / 0 / 1716 / 6.
+
+#### 3.7.2 CLI c12-c16 (`modern/diff/side.sh` con `battery/cli_c12_c16.tsv`)
+
+- Lado baseline `v3.5.2` (`acb20a865`) y lado candidato `a2ca592b7`. Cada lado: PostgreSQL 18 propio (`siu-diff-c12base-pg` puerto 7551; `siu-diff-c12cand-pg` puerto 7552), `composer install` del lock en contenedor (rc 0 en ambos), `instalacion instalar` (rc 0 en ambos), `proyecto cargar -p toba_testing` y `-p toba_referencia` (rc 0 en ambos). `06-install.log` sin `ERROR` en ambos lados. Bajo `flock .artifacts/heavy.lock`.
+- Artefactos (modern): `.artifacts/cli5/c12base-run4-20261204111801/` y `.artifacts/cli5/c12cand-run4-20261204111801/` (`raw/cli/cNN.{stdout,stderr,exit}`, `SUMMARY.txt`).
+- Resultado: c12 `base --help`, c13 `base`, c14 `doc`, c15 `toba`, c16 `comando_inexistente`: **exit 0 en ambos lados**, stderr vacio en ambos, stdout igual salvo la linea `TIEMPO`. c16 sale con exit 0 e imprime `ERROR: El COMANDO 'comando_inexistente' no existe.` en ambos lados (comportamiento preexistente de la base, no regresion).
+- Cambios en el harness (`modern/diff/side.sh`): (a) `HTTP_TSV`, `CLI_TSV` y `UNIT_TXT` permiten elegir la bateria (los valores por defecto no cambian); (b) `instalar` pasa `--alias-nucleo toba --schema-toba desarrollo`; (c) `proyecto cargar` pasa `-a 1`. Sin (b) y (c), el candidato aborta por EOF de stdin (ver 3.7.4). Estos flags pasan a usarse tambien en las corridas completas del diferencial.
+- NOT_RUN en esta entrega: la bateria HTTP y `toba test automaticos` no se ejecutaron (`HTTP_TSV=/dev/null UNIT_TXT=/dev/null`). Los 5 casos no suman a los simbolos verificados.
+
+#### 3.7.3 Recalculo de denominadores y verificados
+
+Denominadores (desde `modern/inventory/symbols.json`, agrupados por ruta del archivo):
+
+| Area | Clases | Metodos | Verificados (firma) | Nota |
+|---|---|---|---|---|
+| framework propio (`php/` sin `php/3ros`) | 605 | 6554 | 16 clases y 382 metodos | solo archivos con cambio de bytes; ver abajo |
+| `php/3ros` | 242 | 2137 | 0 | 0 archivos cambiados; fuera de paridad de producto |
+| `vendor/` | 3069 | 20502 | 0 | mismo arbol en ambos lados; fuera de paridad de producto |
+| total `symbols.json` | 5968 | 35252 | | denominador del 0.98% |
+
+- "Verificado" = firma publica igual en el candidato y en la base, con el archivo cambiado entre tag y candidato. Archivos cambiados en `php/nucleo`, `php/lib`, `php/modelo`: 22 (16 + 6). Tres no tienen clases ni interfaces y no entran al corpus (`php/nucleo/lib/interface/toba_ei.php`, `php/nucleo/modern/tests/CargadorTest.php`, `php/nucleo/modern/tests/ContenedorTest.php`). Dieciocho entran con salida en ambos lados: 16 clases y 382 metodos en la base, 0 quitadas, 29 agregadas. El archivo `toba_modelo_proyecto.php` no carga en la base y se excluye.
+- Porcentajes: 398 / 7159 = 5.56% (framework propio). 422 / 43046 = 0.98% (total, con 24 de 3.3). Las cifras de 3.4 (7 clases y 101 metodos) y de 3.6 (478 clases y 5574 metodos) no se suman: sus archivos no cambiaron.
+- Por que `identico` no es evidencia: `php/3ros` y `php/lib` tienen 0 archivos cambiados (`git diff --name-only acb20a865 a2ca592b7`); `vendor/` se monta igual en ambos lados. Un resultado `identico` solo muestra que la sonda carga y vuelca el mismo JSON dos veces, no que el candidato conserve la firma.
+
+#### 3.7.4 Divergencias de comportamiento vistas en la bateria CLI (no cubiertas por c12-c16)
+
+- Con stdin en EOF y sin `--alias-nucleo` / `--schema-toba`, el candidato aborta `instalacion instalar` (rc 1): `Nombre del schema a usar (ENTER utilizar desarrollo):` y luego `Entrada estandar finalizada (EOF) antes de completar el dialogo`. La base toma el valor por defecto y termina con rc 0 (`TIEMPO` y `OK` en el log).
+- Lo mismo en `proyecto cargar` (dialogo de alias de apache en `toba.conf`): el candidato aborta con EOF, la base continua.
+- Origen: commit `dcfcf1334` del candidato ("consola: EOF de stdin termina con exit 1"), intencional para evitar bucles de CPU en dialogos. `MODIFICACIONES.md` del candidato no documenta este cambio: buscando `EOF`, `stdin`, `schema-toba`, `alias-nucleo` y `dialogo_simple` no hay entrada (la unica coincidencia cercana es `--no-interactive`, linea 79). Decision pendiente: documentarlo como divergencia intencional o restaurar el default.
+
+#### 3.7.5 Documentacion de `get_descripcion_caso`
+
+- Ya estaba en el candidato: commit `a2ca592b7` (`MODIFICACIONES.md`, seccion `toba_test_lista_casos.php`, metodo nuevo aditivo). Este era el "agregado sin documentar" de 3.6; queda resuelto.
+
+#### 3.7.6 Push
+
+- NOT_RUN: no se hizo `git push origin modernization/harness-compat`. La orden tenia "Sin push" y, en el mismo texto, el paso de push; el CLAUDE.md de siu-modernization tambien prohibe push. Commit local en `modernization/harness-compat`, sin push. Decision del coordinador.
+
 ## Pendiente
 
 - Esquema: hecho (3.5). Auth y personalizacion contra candidato: NOT_RUN.
+- ABI: lectura de cuerpos de metodo y comportamiento: NOT_RUN (la sonda mide firmas). Clases de `php/3ros` y `vendor/`: 0 verificados por diseno.
+- Decidir la divergencia EOF del candidato (3.7.4) y documentarla o revertirla.
+- Bateria HTTP y `toba test automaticos` con los flags nuevos de `side.sh`: NOT_RUN en esta entrega.
 - `ErroresContratoTest.php` contra instalacion real: ejecutado (ver 3.3). REST completo: ContratoSwaggerTest y los tres `recurso_*Test` NOT_RUN (ver 3.3.1).
 - Verificacion por simbolo: mapear tests y artefactos a simbolos de `symbols.json`.

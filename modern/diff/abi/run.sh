@@ -17,14 +17,21 @@ exec 9>"$REPO/.artifacts/heavy.lock"
 flock 9
 git -C "$REPO" archive "$TAG" | { mkdir -p "$OUT/src-base" && tar -x -C "$OUT/src-base"; }
 git -C "$REPO" archive "$CAND_REF" | { mkdir -p "$OUT/src-cand" && tar -x -C "$OUT/src-cand"; }
-echo "baseline=$(git -C "$REPO" rev-parse --short "$TAG^{commit}") candidato=$(git -C "$REPO" rev-parse --short "$CAND_REF")" | tee "$OUT/RESULTADOS.tsv"
+# vendor/ no esta en git (gitignored): se monta solo lectura desde el arbol instalado con composer.lock
+# (mismo lock en ambos lados; el punto de montaje existe vacio en la copia para que docker monte encima).
+VENDOR_DIR="${VENDOR_DIR:-$REPO/vendor}"
+for side in base cand; do mkdir -p "$OUT/src-$side/vendor"; done
+echo "baseline=$(git -C "$REPO" rev-parse --short "$TAG^{commit}") candidato=$(git -C "$REPO" rev-parse --short "$CAND_REF") vendor=$VENDOR_DIR" | tee "$OUT/RESULTADOS.tsv"
 printf 'id\testado\texit_base\texit_cand\tresultado\n' >> "$OUT/RESULTADOS.tsv"
 uid="$(id -u):$(id -g)"
-# Mapa de clases por lado (autocarga de dependencias de la sonda): generado desde el mismo arbol.
+# Mapa de clases por lado (autocarga de dependencias de la sonda): arbol propio + vendor/ (rutas vendor/...).
 for side in base cand; do
-	"$here/classmap.sh" "$OUT/src-$side" >"$OUT/map-$side.tsv"
+	{
+		"$here/classmap.sh" "$OUT/src-$side"
+		"$here/classmap.sh" "$VENDOR_DIR" . | awk -F'\t' -v OFS='\t' '{ $2="vendor/" $2; print }'
+	} >"$OUT/map-$side.tsv"
 done
-CASES="${CASES:-$here/cases.tsv}"
+CASES="${CASES:-$here/cases_full.tsv}"
 echo "casos=$(grep -c . "$CASES") archivo=$CASES" | tee -a "$OUT/RESULTADOS.tsv"
 while IFS=$'\t' read -r id rel pre; do
 	[ -n "$id" ] || continue
@@ -33,7 +40,7 @@ while IFS=$'\t' read -r id rel pre; do
 		set +e
 		docker run --rm --network none --read-only --tmpfs /tmp --user "$uid" -e HOME=/tmp \
 			-e ABI_CLASSMAP=/map/classmap.tsv -v "$OUT/map-$side.tsv:/map/classmap.tsv:ro" \
-			-v "$OUT/src-$side:/src:ro" -v "$here:/probe:ro" -w /probe "$IMG" \
+			-v "$OUT/src-$side:/src:ro" -v "$VENDOR_DIR:/src/vendor:ro" -v "$here:/probe:ro" -w /probe "$IMG" \
 			php -d include_path=.:/src/php abi_probe.php /src "$rel" $pre >"$OUT/$side.$id.raw" 2>"$OUT/$side.$id.stderr" </dev/null
 		ex[$side]=$?
 		set -e

@@ -73,11 +73,11 @@ step "composer install (composer.lock del lado)"
 echo "composer rc=$?" >> "$OUT/SUMMARY.txt"
 
 step "instalacion toba (fixtures comunes)"
-"${RUN[@]}" sh -c "rm -rf instalacion entorno_toba.env; php bin/toba instalacion instalar -d 1 -t 0 -n diff -h 127.0.0.1 -p $PG_PORT -u postgres -b $DB -c /work/pgpass --usuario-admin admin -k /work/adminpass --usuario-email-admin diff@example.invalid" >"$OUT/06-install.log" 2>&1
+"${RUN[@]}" sh -c "rm -rf instalacion entorno_toba.env; php bin/toba instalacion instalar -d 1 -t 0 -n diff -h 127.0.0.1 -p $PG_PORT -u postgres -b $DB -c /work/pgpass --alias-nucleo toba --schema-toba desarrollo --usuario-admin admin -k /work/adminpass --usuario-email-admin diff@example.invalid" >"$OUT/06-install.log" 2>&1
 echo "instalar rc=$?" >> "$OUT/SUMMARY.txt"
-"${RUN[@]}" sh -c 'php bin/toba proyecto cargar -p toba_testing -i desarrollo' >"$OUT/06b-cargar-testing.log" 2>&1
+"${RUN[@]}" sh -c 'php bin/toba proyecto cargar -p toba_testing -i desarrollo -a 1' >"$OUT/06b-cargar-testing.log" 2>&1
 echo "cargar toba_testing rc=$?" >> "$OUT/SUMMARY.txt"
-"${RUN[@]}" sh -c 'php bin/toba proyecto cargar -p toba_referencia -i desarrollo' >"$OUT/06c-cargar-referencia.log" 2>&1
+"${RUN[@]}" sh -c 'php bin/toba proyecto cargar -p toba_referencia -i desarrollo -a 1' >"$OUT/06c-cargar-referencia.log" 2>&1
 echo "cargar toba_referencia rc=$?" >> "$OUT/SUMMARY.txt"
 
 dump_db() { # $1 = fase (pre|post)
@@ -124,7 +124,7 @@ while IFS=$'\t' read -r id method path data; do
   if [ "$data" != "-" ]; then args+=(-H 'Content-Type: application/x-www-form-urlencoded' --data "$data"); fi
   curl "${args[@]}" "http://127.0.0.1:$WEB_PORT$path" 2>"$OUT/raw/http/$id.curlerr"
   echo $? > "$OUT/raw/http/$id.curlrc"
-done < "$HERE/battery/http.tsv"
+done < "${HTTP_TSV:-$HERE/battery/http.tsv}"
 echo "http: $(ls "$OUT/raw/http" | grep -c '\.headers$') peticiones" >> "$OUT/SUMMARY.txt"
 
 step "CLI: bateria fija (battery/cli.tsv, 11 grupos de comandos)"
@@ -133,7 +133,7 @@ while IFS=$'\t' read -r id args; do
   # shellcheck disable=SC2086
   "${RUN[@]}" sh -c "php bin/toba $args" >"$OUT/raw/cli/$id.stdout" 2>"$OUT/raw/cli/$id.stderr" </dev/null
   echo $? > "$OUT/raw/cli/$id.exit"
-done < "$HERE/battery/cli.tsv"
+done < "${CLI_TSV:-$HERE/battery/cli.tsv}"
 
 step "unit: toba test automaticos por categoria"
 while read -r cat; do
@@ -141,7 +141,7 @@ while read -r cat; do
   "${RUN[@]}" sh -c "php bin/toba test automaticos -p toba_testing -i desarrollo -c $cat" \
     >"$OUT/raw/unit/$cat.log" 2>&1 </dev/null
   echo $? > "$OUT/raw/unit/$cat.exit"
-done < "$HERE/battery/unit.txt"
+done < "${UNIT_TXT:-$HERE/battery/unit.txt}"
 
 step "BD: estado despues de la bateria"
 dump_db post
