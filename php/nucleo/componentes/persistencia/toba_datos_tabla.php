@@ -100,7 +100,7 @@ class toba_datos_tabla extends toba_componente
 						if (is_resource($fp)) {
 							//-- Lo convierte a archivo
 							rewind($fp);
-						  	$temp_nombre = toba::proyecto()->get_path_temp().'/'.md5(uniqid(time()));
+						  	$temp_nombre = toba::proyecto()->get_path_temp().'/'.bin2hex(random_bytes(16));
 						  	$fpd = fopen($temp_nombre, 'w');
 						  	stream_copy_to_stream($fp, $fpd);
 		  					fclose($fpd);
