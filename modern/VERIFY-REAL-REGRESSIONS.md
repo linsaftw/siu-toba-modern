@@ -62,3 +62,14 @@ Todos los errores de la suite aparecen identicos en base (6219e6127) e integraci
   - Cambio de contrato: el test de baseline depende de una copia del test del candidato (byte a byte, sha256 `e24edf45...`), no del tag.
 - `ContratoSwaggerTest.php`: NOT_RUN. Instalacion OK en ambos lados, pero el test exige dos JSON Swagger de Guarani (argumentos) que no estan en el workspace; sale con exit 2 en baseline y candidato. Compara documentos, no codigo: no es un diferencial. Ver PARITY.md 3.3.1.
 - `personas/*Test.php` (recurso_personas, recurso_deportes, recurso_juegos_de_mesa): EJECUTADO con PHPUnit 7.5.20 en imagen propia `siu-toba-phpunit:local` (`modern/phpunit/run_phpunit.sh`, run `20261204042047-1520874`, ver PARITY.md 3.5). Baseline `v3.5.2` (tal cual, y con `autenticacion = basic` en servidor.ini) y candidato `modernization/integration` (`50376ffc4`, tal cual y con la misma clave): 9 pruebas, 0 pasan, 5 errores, 4 omitidas por dependencia. Regresiones nuevas: 0. Bloqueo compartido: contexto de consola sin solicitud HTTP (`toba_logger_ws.php:43`, `toba::solicitud()` null). Codigo de producto no editado en esta entrega.
+
+## Entrega 2026-12-04: PHPUnit REST personas, harness (corrige el bloqueo de la entrada anterior)
+
+- Corrida `20261204091200-3626665` (`modern/phpunit/run_phpunit.sh`, ver PARITY.md 3.5): 9 pruebas `rest/personas` (personas 7, deportes 1, juegos_de_mesa 1).
+  - Candidato `modernization/integration` (`50376ffc4`), tal cual y con `autenticacion = basic`: OK (9 tests, 45 assertions) en ambos casos.
+  - Baseline `v3.5.2` con `autenticacion = basic`: OK (9 tests, 45 assertions). Baseline tal cual: 9 fallas por clave `autenticacion` obligatoria (`toba_rest.php:178`), preexistente en baseline.
+  - Regresiones del candidato: 0. No hubo cambios de codigo de producto ni de tests.
+- Causas del bloqueo anterior, resueltas solo en el harness:
+  - `toba::solicitud()` null en consola (`toba_logger_ws.php:43`): `modern/phpunit/phpunit-harness-bootstrap.php` (pasado con `--bootstrap`) crea la solicitud REST simulada, el mismo paso que `toba_nucleo::acceso_rest()`.
+  - ParseError "unexpected token match" en PHPUnit 7.5 bajo PHP 8.3 (`Framework/MockObject/InvocationMocker.php:85`, interfaz `Builder/Match`): en la copia de la imagen se renombra a `MatchBuilder` con guard en `modern/phpunit/Dockerfile`. Afecta a cualquier test con mocks, no solo REST.
+- Sin captura visual (test de API). Sin lectura de frame.

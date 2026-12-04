@@ -128,26 +128,34 @@ NOT_RUN en esta entrega (con motivo):
 
 ## 3.5 PHPUnit REST de `proyectos/toba_referencia` (`modern/phpunit/run_phpunit.sh`, 2026-12-04)
 
-Runner: imagen `siu-toba-phpunit:local` (`modern/phpunit/Dockerfile`, base `php:8.3-cli`). PHPUnit no entra en el repo ni en `composer.lock`: vive en `/opt/phpunit` dentro de la imagen. Version PHPUnit 7.5.20 sobre PHP 8.3.37 con `--ignore-platform-req=php`: los tests heredan `PHPUnit_Framework_TestCase` y su `setUp()` sin tipo de retorno no es compatible con PHPUnit 8+. Parches solo en la copia de la imagen: alias `PHPUnit_Framework_TestCase` (`phpunit-compat.php`) y anulacion del caso `<var>` de `Util/Configuration.php` (referencia a `$GLOBALS`, prohibida desde PHP 8.1). PHPUnit 7.5.x tiene el advisory PKSA-z3gr-8qht-p93v: se instala con `--no-security-blocking` solo en esta imagen de prueba, sin servir su vendor por web.
+Resultado: **9/9 pruebas pasan en baseline v3.5.2 y en candidato `modernization/integration` (`50376ffc4`)**, con la misma config de `servidor.ini`. Baseline tal cual (sin clave `autenticacion`) falla por config preexistente. Regresiones del candidato: 0.
 
-Gates: instalacion y `proyecto cargar toba_referencia` OK en ambos lados (sin `ERROR` en log, `apex_proyecto` presente). Postgres 18 propio en `127.0.0.1:7751`. Fuentes: baseline `v3.5.2` (`acb20a865`), candidato `modernization/integration` (`50376ffc4`), por `git archive`; vendor = copia del worktree con `composer.lock` identico (sha256).
+Runner: imagen `siu-toba-phpunit:local` (`modern/phpunit/Dockerfile`, base `php:8.3-cli`). PHPUnit 7.5.20 vive en `/opt/phpunit` dentro de la imagen; no entra en el repo ni en `composer.lock`.
 
-Corrida `20261204042047-1520874`, 9 pruebas (personas 7, deportes 1, juegos_de_mesa 1):
+Parches de harness (solo imagen y runner; tests y producto sin tocar, igual para ambos lados):
+- `modern/phpunit/phpunit-harness-bootstrap.php`, pasado con `--bootstrap`: carga el bootstrap de consola del suite y crea la solicitud REST simulada (`toba_solicitud_servicio_rest` en `toba_nucleo::$solicitud`, el mismo paso que `toba_nucleo::acceso_rest()`). Resuelve `toba::solicitud()` null (`toba_logger_ws.php:43`).
+- PHPUnit 7.5 declara `Framework/MockObject/Builder/Match`; `match` es palabra reservada desde PHP 8.0, y cualquier mock fallaba con ParseError en `InvocationMocker.php:85`. En la copia de la imagen se renombra a `MatchBuilder` (archivo y referencias), se regenera el classmap y un guard de `Dockerfile` falla si queda alguna ocurrencia.
+- Parches previos de la imagen: alias `PHPUnit_Framework_TestCase` (`phpunit-compat.php`) y caso `<var>` de `Util/Configuration.php` (`$GLOBALS`).
 
-| Lado | Config | Pasan | Errores | Omitidas (dependencia) | Causa del error |
-|---|---|---|---|---|---|
-| baseline v3.5.2 | tal cual | 0 | 5 | 4 | `No se encuentra definido el parametro solicitado` (clave `autenticacion` obligatoria, `toba_rest.php:178`) |
-| baseline v3.5.2 | + `autenticacion = basic` en `servidor.ini` | 0 | 5 | 4 | `htmlentities(): Passing null` deprecado en PHP 8.3 (`toba_http.php:99`), convertido a error por PHPUnit |
-| candidato | tal cual | 0 | 5 | 4 | `Call to a member function get_id() on null` (`toba_logger_ws.php:43`, `toba::solicitud()` null en consola) |
-| candidato | + `autenticacion = basic` | 0 | 5 | 4 | igual que candidato tal cual |
+Config: la clave `autenticacion` es obligatoria en baseline v3.5.2 (`toba_rest.php:178`). Para comparar con la misma config se agrega `autenticacion = basic` a `servidor.ini` de AMBOS lados (variante `-autent`).
+
+Corrida `20261204091200-3626665` (9 pruebas: `recurso_personasTest` 7, `recurso_deportesTest` 1, `recurso_juegos_de_mesaTest` 1):
+
+| Lado | Config | Resultado PHPUnit | Causa |
+|---|---|---|---|
+| baseline v3.5.2 (`acb20a865`) | tal cual | 0 pasan, 5 error, 4 omitidas por dependencia | `No se encuentra definido el parametro solicitado` (clave `autenticacion`, `toba_rest.php:178`). Preexistente en baseline |
+| baseline v3.5.2 | + `autenticacion = basic` | OK (9 tests, 45 assertions) | - |
+| candidato `modernization/integration` (`50376ffc4`) | tal cual | OK (9 tests, 45 assertions) | - |
+| candidato | + `autenticacion = basic` | OK (9 tests, 45 assertions) | - |
+
+Pruebas (9/9 en las tres corridas OK): personas `testGetList`, `testGetListFiltro`, `testPost`, `testGet404`, `testPUT`, `testPUTError`, `testDelete`; deportes `testGetList`; juegos_de_mesa `testGetList`. Sin skips ni incompletas.
 
 Clasificacion:
-- 0/9 pasan en ambos lados. Ninguna prueba REST por PHPUnit queda verde todavia.
-- Regresiones nuevas: 0. Las mismas 9 pruebas fallan en ambos lados. El candidato supera los dos bloqueos del baseline (clave `autenticacion` obligatoria y `htmlentities(null)` en PHP 8.3, ver `php/nucleo/lib/toba_http.php` y `toba_rest.php` en el diff) y llega a un bloqueo posterior.
-- Preexistente compartido: `php/nucleo/lib/toba_logger_ws.php` es identico en `v3.5.2` y en el candidato. El fallo viene del contexto de consola de la suite (sin request HTTP). El baseline lo alcanzaria igual al quitar su bloqueo de config. Pendiente: contexto de request para `rest_test_case` (no se edita el test ni el producto en esta entrega).
-- Hallazgo del runner: `php-unit.xml` con `<directory>.</directory>` ejecuta tambien los `*Test.php` sueltos de la rama candidato (`info/CatalogoItemsBaseTest.php`, `rest/ErroresContratoTest.php`, `rest/ContratoSwaggerTest.php`). Son scripts con exit code, no clases PHPUnit: PHPUnit los incluye, imprime `0 pruebas, 0 fallas` y sale 0, lo que enmascara el resultado. Por eso el runner pasa el directorio `rest/personas`. PHPUnit acepta un solo argumento de archivo o directorio.
-- `php/testing/` no existe en este repo. Los `*_test.php` sueltos listados en el bloque de pendientes no extienden TestCase y no se corrieron.
+- Fallo baseline tal cual: preexistente en baseline (config), no regresion. Con la clave, baseline pasa.
+- Regresiones del candidato: 0. Candidato sin cambios de codigo en esta entrega (no hubo regresion que arreglar).
+- Historia de la sesion (no es resultado): antes del bootstrap el candidato fallaba con `toba::solicitud()` null; con el bootstrap llego a `ParseError` de `Match` en PHPUnit 7.5 (ver arriba). Ambos bloqueos eran del harness, no del producto.
 
+Sin lectura de frame: es un test de API, no hay captura visual. Artefactos: `.artifacts/phpunit/20261204091200-3626665/` (`out-<lado>/phpunit.txt`, `out-<lado>/junit.xml`, `RESULTADOS.txt`).
 Artefactos: `.artifacts/phpunit/20261204042047-1520874/` (`out-<lado>/phpunit.txt`, `out-<lado>/junit.xml`, `RESULTADOS.txt`). Sin lectura de frame: es un test de API, no hay captura visual.
 
 ### 3.5 Fingerprint SQL/esquema, baseline v3.5.2 vs candidato (2026-12-04)

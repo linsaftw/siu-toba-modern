@@ -22,7 +22,16 @@ RUN mkdir -p /opt/phpunit && cd /opt/phpunit \
 # Los tests de toba_referencia no usan <var> en php-unit.xml: se anula ese caso solo en la copia de la imagen.
 RUN sed -i 's|\$target = &\$GLOBALS;|$target = null;|' /opt/phpunit/vendor/phpunit/phpunit/src/Util/Configuration.php \
  && ! grep -q 'target = &$GLOBALS;' /opt/phpunit/vendor/phpunit/phpunit/src/Util/Configuration.php
+# PHP 8.0+ reserva "match": PHPUnit 7.5 declara la interfaz Framework/MockObject/Builder/Match. Sin esto,
+# cualquier mock (getMockBuilder / getMockForAbstractClass) falla con ParseError en InvocationMocker.php:85.
+# Se renombra solo en la copia de la imagen a MatchBuilder (archivo, referencias); el guard final falla si queda alguna.
+RUN cd /opt/phpunit/vendor/phpunit/phpunit/src/Framework/MockObject \
+ && mv Builder/Match.php Builder/MatchBuilder.php \
+ && grep -rlE '\bMatch\b' /opt/phpunit/vendor/phpunit/phpunit/src --include=*.php | xargs sed -i -E 's/\bMatch\b/MatchBuilder/g' \
+ && ! grep -rqE '\bMatch\b' /opt/phpunit/vendor/phpunit/phpunit/src --include=*.php \
+ && cd /opt/phpunit && composer dump-autoload --no-scripts -q
 COPY phpunit-compat.php /opt/phpunit/phpunit-compat.php
+COPY phpunit-harness-bootstrap.php /opt/phpunit/phpunit-harness-bootstrap.php
 ENV PHPUNIT_BIN=/opt/phpunit/vendor/bin/phpunit
 WORKDIR /app
 ENTRYPOINT ["php", "-d", "memory_limit=-1", "-d", "auto_prepend_file=/opt/phpunit/phpunit-compat.php", "/opt/phpunit/vendor/bin/phpunit"]

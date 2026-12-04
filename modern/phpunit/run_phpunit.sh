@@ -95,7 +95,7 @@ run_phpunit() { # run_phpunit <base|cand> [nombre de salida]
   out="$WORK/out-$name"; mkdir -p "$out"
   timeout 900 docker run --rm --network host -v "$WORK/$side:/app" -v "$out:/artifacts" -w /app/proyectos/toba_referencia/test \
     -e TOBA_DIR=/app -e TOBA_INSTANCIA=desarrollo -e TOBA_INSTALACION_DIR=/app/instalacion \
-    "$PHPUNIT_IMG" -c php-unit.xml --log-junit /artifacts/junit.xml \
+    "$PHPUNIT_IMG" -c php-unit.xml --bootstrap /opt/phpunit/phpunit-harness-bootstrap.php --log-junit /artifacts/junit.xml \
     rest/personas \
     </dev/null >"$out/phpunit.txt" 2>&1
   # PHPUnit acepta un solo <file|dir>: se pasa el directorio rest/personas (recursivo: personas, deportes, juegos_de_mesa).
