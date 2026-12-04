@@ -146,3 +146,8 @@ Base: `v3.5.2` del fork SIU-Toba. Licencia de estos cambios: la del proyecto (`l
 
 ### proyectos/toba_referencia/test/rest/ErroresContratoTest.php — prueba de contrato (nueva)
 - Archivo nuevo del candidato; no existe en el baseline. Sin cambios de aserciones en esta entrega.
+
+### php/modelo/lib/testing_unitario/toba_test_lista_casos.php — metodo nuevo `get_descripcion_caso()` (aditivo)
+- Cambio: se agrega el metodo estatico `get_descripcion_caso($clase)` y `get_archivos()` lo usa en lugar de `call_user_func(array($clase, 'get_descripcion'))`. Si `get_descripcion` es estatico se invoca tal cual; si no, se invoca sobre `new $clase()` (sin argumentos).
+- Motivo: en PHP 8.x `call_user_func` sobre un metodo no estatico lanza `Error`. El baseline (v3.5.2) falla al listar casos de prueba cuyo `get_descripcion` no es estatico.
+- Efecto: aditivo en firmas (ABI: solo se agrega `get_descripcion_caso`; ningun simbolo del baseline se quita ni cambia). Divergencia de comportamiento: la lista de casos deja de fallar en PHP 8.x para metodos no estaticos.
