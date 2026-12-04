@@ -1,0 +1,38 @@
+01
+02	--help
+03	-h
+04	instalacion
+05	base
+06	instancia
+07	proyecto
+08	personalizacion
+09	test
+10	servicios_web
+11	nosuchcommand
+12	toba
+13	doc
+14	item
+15	nucleo
+16	instalacion_silenciosa
+17	Base
+18	menu_toba
+19	interprete_toba
+20	comando_base
+21	instalacion	--help
+22	base	--help
+23	test	--help
+24	proyecto	--help
+25	-x
+26	../toba
+27	base/../toba
+28	
+29	a b
+30	.
+31	base.php
+32	base;ls
+33	-
+34	--
+35	test	-x
+36	..\toba
+37	comando_x/../../toba
+38	base/

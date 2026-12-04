@@ -71,7 +71,7 @@ class consola implements toba_proceso_gui
 	{
 		$clase_comando = 'comando_' . $nombre_comando;
 		$archivo = $this->ubicacion_comandos .'/'.$clase_comando.'.php';
-		if ( file_exists( $archivo ) ) {
+		if ( $this->es_nombre_comando_valido( $nombre_comando ) && file_exists( $archivo ) ) {
 			require_once( $this->ubicacion_comandos .'/'.$clase_comando.'.php');
 			$comando = new $clase_comando( $this );
 			$comando->set_argumentos( $argumentos );
@@ -79,6 +79,17 @@ class consola implements toba_proceso_gui
 		} else {
 			throw new toba_error("ERROR: El COMANDO '$nombre_comando' no existe.");
 		}
+	}
+
+	/**
+	 * Un nombre de comando no puede contener separadores de directorio ni NUL.
+	 * Asi la ruta comando_<nombre>.php queda siempre dentro de ubicacion_comandos.
+	 * No se restringe el resto de los caracteres para no cambiar nombres que hoy
+	 * resuelven a un archivo existente en consolas de terceros.
+	 */
+	protected function es_nombre_comando_valido( $nombre_comando )
+	{
+		return is_string( $nombre_comando ) && preg_match( '/[\/\\\\\x00]/', $nombre_comando ) === 0;
 	}
 
 	function set_verbose($verbose)
