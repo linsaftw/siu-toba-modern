@@ -185,6 +185,41 @@ Denominador y clasificacion:
 - Clasificacion: IDENTICO en A y B. Divergencia intencional: 0 (`modern/diff/sql/INTENCIONAL.txt` sin patrones, porque no hay diferencias que justificar). Regresiones: 0.
 - Limite: la igualdad de `apex_usuario.clave` no se verifica a nivel byte. Se verifica que el archivo `toba_hash.php` es identico y que la sal es aleatoria. Verificar que ambos hashes validan la misma contrasena queda NOT_RUN.
 
+### 3.6 Corpus completo ABI, php/nucleo + php/lib + php/modelo (2026-12-04, iteracion 3)
+
+Antes (corte 3.4): 132 simbolos verificados sobre 43046 (0.307%); 132 / 19214 sin vendor (0.687%).
+
+- Corrida: `modern/diff/abi/run.sh` con `cases.tsv` de 462 archivos (generados por `gen_cases.sh` desde git: `v3.5.2` = `acb20a865` y candidato `HEAD` = `50376ffc4`). Alcance: `php/nucleo` (incluye `php/nucleo/lib/rest`, no existe `php/rest` de primer nivel), `php/lib`, `php/modelo`. Imagen `siu-toba-php83:local`, `--network none`, raiz en solo lectura, bajo `heavy.lock`.
+- Sonda: `abi_probe.php` ahora autocarga clases con el mapa `classmap.sh` (sin precargas manuales) y marca como `NO_EVALUABLE` los defaults que dependen de clases ausentes, en vez de abortar.
+- Resultado por caso: 432 identico, 14 DISTINTO, 16 ambos_fallan_igual (462).
+- Regresiones de ABI (firmas quitadas o cambiadas en el candidato): **0**. Todas las diferencias son agregados (`diff_firmas.sh`).
+- DISTINTO (14):
+  - Documentados en MODIFICACIONES.md (divergencia intencional, aditiva): `sesion_handler_base`, `abi_modelo_info_toba_catalogo_items_base`, `abi_modelo_personalizacion_recuperador_toba_recuperador`, `abi_nucleo_componentes_interface_toba_ei_calendario`, `abi_nucleo_lib_salidas_toba_imagen_captcha_empty`, `abi_nucleo_lib_salidas_toba_vista_xslfo`, `abi_nucleo_toba_solicitud` (7).
+  - Documentado, arreglo del candidato: `abi_modelo_toba_modelo_proyecto`. El baseline falla al cargar (`SIUToba\rest\seguridad\proveedor_autenticacion` no encontrada por `toba_modelo_mocks_rest.php`); el candidato carga con exit 0 (1).
+  - Agregado sin documentar: `abi_modelo_lib_testing_unitario_toba_test_lista_casos` agrega el metodo `get_descripcion_caso`. Aditivo; falta la entrada en MODIFICACIONES.md (1).
+  - Solo en candidato (`AUSENTE` en baseline): `abi_nucleo_modern_DI_Contenedor`, `abi_nucleo_modern_DI_ErrorContenedor`, `abi_nucleo_modern_cargador` (3).
+  - Ambos lados fallan con salida distinta por dependencia externa no montada en la sonda (PHPUnit/SimpleTest): `abi_modelo_lib_testing_unitario_toba_test`, `abi_modelo_lib_testing_selenium_toba_test_selenium` (2). No comparables todavia.
+- AMBOS_FALLAN_IGUAL (16, no comparables, mismo error en ambos lados): dependencias externas (`Securimage` en `toba_imagen_captcha`, `UnitTestCase`/`SimpleInvokerDecorator` en testing, `toba_test_reporter`) y dependencias del runtime de framework (`toba::solicitud()` en `toba_logger_ws`/`toba_logger_rdi`, `toba_escapador`, `rest_test_case`, `toba_usuarios_rest_*`, `toba_rest_logger`, `toba_modelo_mocks_rest`). Tambien `toba_generador_sentencias_postgres7`: la interfaz `toba_generador_sentencias` no esta declarada en ningun `.php` de `php/` (defecto de origen, igual en ambos).
+- Simbolos verificados por firma identica o aditiva (todo simbolo del baseline presente sin cambio): **478 clases** y **5574 metodos** (`symbols.json` unidad: clases y metodos). Los 7 clases y 101 metodos de 3.4 quedan incluidos.
+- Total verificado nuevo: 24 (CLI+endpoints, 3.3) + 478 + 5574 = **6076**.
+  - Sobre 43046: 6076 / 43046 = **14.12%** (antes 0.307%).
+  - Sobre 19214 (sin vendor ni modern): 6076 / 19214 = **31.62%** (antes 0.687%).
+  - Sobre framework propio (19214 menos `php/3ros`, 2379 unidades = 242 clases + 2137 metodos): 6076 / 16835 = **36.09%**. Advertencia: el porcentaje sube sobre todo por el alcance del corpus (nucleo/lib/modelo), no por cobertura de todo el framework; el resto de `php/` (consola, convenciones, instalacion, contrib, `toba_autoload.php`) sigue sin medir.
+- Denominador separado (desde `symbols.json`):
+
+| Area | Clases | Metodos | Verificados en esta corrida |
+|---|---|---|---|
+| framework propio (php/ sin 3ros) | 605 | 6554 | parcial (solo nucleo, lib, modelo) |
+| `php/3ros` (terceros dentro de php/) | 242 | 2137 | 0 (fuera de paridad de producto) |
+| `vendor/` (Composer) | 3069 | 20502 | 0 (fuera de paridad de producto) |
+
+  Control: `php/` = 847 clases / 8691 metodos = 605+242 y 6554+2137.
+
+#### 3.6.1 CLI, casos nuevos
+
+- Agregados 5 casos a `modern/diff/battery/cli.tsv`: c12 `base --help`, c13 `base`, c14 `doc`, c15 `toba`, c16 `comando_inexistente`.
+- **NOT_RUN**: la bateria CLI corre solo dentro de `side.sh` (PostgreSQL propio, `composer install`, instalacion completa). No se ejecuto en esta entrega. Los casos no suman a verificados.
+
 ## Pendiente
 
 - Esquema: hecho (3.5). Auth y personalizacion contra candidato: NOT_RUN.

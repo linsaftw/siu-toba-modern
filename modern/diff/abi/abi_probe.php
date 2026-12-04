@@ -16,6 +16,24 @@ if (!is_file($ruta)) {
 	exit(0);
 }
 
+// Autocarga por mapa de clases (ABI_CLASSMAP: TSV "clase<TAB>ruta_relativa" generado por classmap.sh
+// sobre el mismo arbol). Resuelve las dependencias (extends/implements/use) del archivo probado.
+$mapa = [];
+if (($cm = getenv('ABI_CLASSMAP')) && is_file($cm)) {
+	foreach (file($cm, FILE_IGNORE_NEW_LINES) as $linea) {
+		$partes = explode("\t", $linea, 2);
+		if (count($partes) === 2 && !isset($mapa[strtolower($partes[0])])) {
+			$mapa[strtolower($partes[0])] = $partes[1];
+		}
+	}
+}
+spl_autoload_register(function (string $clase) use ($mapa, $raiz, $rel) {
+	$k = strtolower(ltrim($clase, '\\'));
+	if (isset($mapa[$k]) && $mapa[$k] !== $rel && is_file($raiz . '/' . $mapa[$k])) {
+		require_once $raiz . '/' . $mapa[$k];
+	}
+});
+
 // Precargas opcionales (argv[3..]): clases base que el archivo necesita; no se reportan.
 foreach (array_slice($argv, 3) as $pre) {
 	require_once $raiz . '/' . ltrim($pre, '/');
@@ -45,7 +63,11 @@ $param = function (ReflectionParameter $p) use ($valor) {
 		if ($p->isDefaultValueConstant()) {
 			$d['default'] = 'const:' . $p->getDefaultValueConstantName();
 		} else {
-			$d['default'] = $valor($p->getDefaultValue());
+			try {
+				$d['default'] = $valor($p->getDefaultValue());
+			} catch (Throwable $e) {
+				$d['default'] = 'NO_EVALUABLE';
+			}
 		}
 	}
 	return $d;
@@ -65,19 +87,31 @@ $clase = function (ReflectionClass $rc) use ($metodo, $valor) {
 		}
 	}
 	$props = [];
-	$defaults = $rc->getDefaultProperties();
+	// Un default que depende de una clase ausente (p. ej. ioncube) no es evaluable: se marca, no aborta la sonda.
+	try {
+		$defaults = $rc->getDefaultProperties();
+		$evaluable = true;
+	} catch (Throwable $e) {
+		$defaults = [];
+		$evaluable = false;
+	}
 	foreach ($rc->getProperties() as $pr) {
 		if ($pr->getDeclaringClass()->getName() !== $n) {
 			continue;
 		}
 		$props[] = ['nombre' => $pr->getName(), 'visibilidad' => $pr->isPrivate() ? 'private' : ($pr->isProtected() ? 'protected' : 'public'),
 			'static' => $pr->isStatic(), 'tipo' => $pr->getType() ? (string) $pr->getType() : null,
-			'default' => array_key_exists($pr->getName(), $defaults) ? $valor($defaults[$pr->getName()]) : null];
+			'default' => !$evaluable ? 'NO_EVALUABLE' : (array_key_exists($pr->getName(), $defaults) ? $valor($defaults[$pr->getName()]) : null)];
 	}
 	$consts = [];
 	foreach ($rc->getReflectionConstants() as $c) {
 		if ($c->getDeclaringClass()->getName() === $n) {
-			$consts[] = ['nombre' => $c->getName(), 'valor' => $valor($c->getValue())];
+			try {
+				$cv = $valor($c->getValue());
+			} catch (Throwable $e) {
+				$cv = 'NO_EVALUABLE';
+			}
+			$consts[] = ['nombre' => $c->getName(), 'valor' => $cv];
 		}
 	}
 	return ['nombre' => $n, 'tipo' => $rc->isInterface() ? 'interface' : ($rc->isTrait() ? 'trait' : ($rc->isEnum() ? 'enum' : 'class')),
