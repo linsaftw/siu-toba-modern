@@ -33,6 +33,12 @@ class recurso_deportes implements SIUToba\rest\lib\modelable
      */
     function get_list($id_persona): void
     {
+		//una persona inexistente no es una lista vacia: la spec declara 404 (contratos-api.md, seccion 5)
+		$persona = new modelo_persona($id_persona);
+		if (! $persona->get_datos()) {
+			rest::response()->get(false);
+			return;
+		}
 		//si estuviese en el padre, se llamaria como get_deportes_list
 		$deportes = modelo_persona::get_deportes($id_persona);
 	    $deportes_vista = rest_hidratador::hidratar(current($this->_get_modelos()), $deportes);

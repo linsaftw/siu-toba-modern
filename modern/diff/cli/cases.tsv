@@ -36,3 +36,12 @@
 36	..\toba
 37	comando_x/../../toba
 38	base/
+39	item	--help
+40	instancia	--help
+41	nucleo	--help
+42	personalizacion	--help
+43	servicios_web	--help
+44	doc	--help
+45	toba	--help
+46	instalacion_silenciosa	--help
+48	proyecto	inexistente_proyecto

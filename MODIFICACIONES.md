@@ -98,6 +98,9 @@ Verificación: `php -l` en `php:8.3-cli` (digest fijo) sobre el archivo. No hay 
 - Prueba de contrato sobre el formato de errores de la sección 5 de `contratos-api.md`, ejecutada contra la instalación real (`bin/toba instalacion instalar` previo). Script standalone con código de salida 1 si falla.
 - Casos: persona inexistente y ruta inexistente deben responder 404 y no emitir HTML ni avisos PHP.
 - Estado al commitear: caso "persona inexistente" devuelve 200 con lista vacía (la spec declara 404); caso "ruta inexistente" devuelve 500 desde `siu-toba/rest` v4.1.0 ("Ruta mal formada?"). Son brechas reales, la prueba queda en rojo a propósito y no se afloja.
+- Estado 2026-12-04: causa raiz de ambas brechas identificada y corregida en el candidato (ver entradas de `php/nucleo/lib/toba_rest.php` y `recurso_deportes.php` abajo). Causa 1 (ruta): `ruteador::buscar_controlador()` de la libreria lanza `\Exception` generica y `procesar()` la convierte en 500. Causa 2 (persona): `recurso_deportes::get_list()` no verificaba la existencia de la persona. Ambos archivos existen en el baseline v3.5.2 (mismo codigo sin corregir), por lo que el comportamiento 200/500 es heredado y no lo introduce el candidato; la prueba `ErroresContratoTest.php` no existe en el baseline. Verificacion funcional de la prueba (`ErroresContratoTest.php`) contra instalacion real: NOT_RUN en esta entrega (requiere instalacion con base accesible); `php -l` PASS en los archivos tocados (`siu-toba-php83:local`, 2026-12-04).
+- Desviacion intencional registrada: el candidato responde 404 donde el baseline v3.5.2 responde 200 (persona inexistente) o 500 (ruta inexistente). Es un cambio de producto frente a la spec, no paridad identica; cualquier comparacion de estos dos casos debe contarse como "divergencia intencional".
+- Diferencial CLI (`modern/diff/cli/run.sh`, 47 casos, `siu-toba-php83:local`, corrida 20261204T021219): 47 iguales, 0 divergencias, 0 regresiones; exit 0 en ambos lados; 0 casos vacuos (sin launcher). Los 47 son de la CLI; no incluye las rutas REST de los dos casos anteriores.
 ---
 
 ## Área núcleo (rama `modernization/nucleo`)
@@ -128,3 +131,18 @@ externo a esas propiedades en php/ ni en proyectos/ (verificado con rg).
 Falsos positivos de la heuristica (no tocados): `toba_logger` (`proyecto_actual`, `modo_salida`) estan
 declaradas en el trait `toba_basic_logger`.
 >
+## 2026-12-04 — Contrato de errores REST (404) y atribucion de los cambios
+
+Base: `v3.5.2` del fork SIU-Toba. Licencia de estos cambios: la del proyecto (`licencia.txt`). Los avisos de copyright del archivo original se conservan. No se modifica `vendor/`: la libreria `siu-toba/rest` (v4.1.0, composer.lock) se mantiene tal cual y su licencia queda en su propio paquete.
+
+### php/nucleo/lib/toba_rest.php — `configurar_libreria_rest()`: ruteo de recurso inexistente a 404
+- Cambio: se registra un ruteador (subclase anonima de `SIUToba\rest\lib\ruteador`, mediante `set_router()`) que traduce solo la excepcion de ruteo "No se encuentra el ..." a `rest_error` 404. Las demas excepciones se relanzan sin cambio.
+- Motivo: la libreria lanza `\Exception` generica y `procesar()` la convierte en 500, contra la spec (contratos-api.md, seccion 5).
+- Efecto en el baseline: mismo codigo sin corregir; el candidato difiere en esta ruta.
+
+### proyectos/toba_referencia/php/rest/personas/deportes/recurso_deportes.php — `get_list()`: persona inexistente
+- Cambio: si `modelo_persona::get_datos()` no encuentra la persona se responde `rest::response()->get(false)` (404) en lugar de una lista vacia con 200.
+- Motivo: la documentacion del propio recurso declara `@responses 404`.
+
+### proyectos/toba_referencia/test/rest/ErroresContratoTest.php — prueba de contrato (nueva)
+- Archivo nuevo del candidato; no existe en el baseline. Sin cambios de aserciones en esta entrega.

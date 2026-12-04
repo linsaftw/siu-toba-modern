@@ -12,6 +12,17 @@ work="$(mktemp -d "${TMPDIR:-/tmp}/toba-cli-diff.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$out" "$work/src"
 tar --exclude=./.git --exclude=./.composer-cache -C "$tree" -cf - . | tar -C "$work/src" -xf -
+# Sin vendor/autoload.php el launcher hace die() con exit 0 en TODOS los casos: la bateria
+# no mediria nada. VENDOR_SRC aporta vendor/ de un arbol con el mismo composer.lock (sha256 igual).
+if [ ! -f "$work/src/vendor/autoload.php" ]; then
+	if [ -n "${VENDOR_SRC:-}" ] && [ -f "$VENDOR_SRC/autoload.php" ] &&
+		[ "$(sha256sum "$tree/composer.lock" | cut -d' ' -f1)" = "$(sha256sum "$(dirname "$VENDOR_SRC")/composer.lock" | cut -d' ' -f1)" ]; then
+		cp -a "$VENDOR_SRC" "$work/src/vendor"
+	else
+		echo "CLI_DIFF: NOT_RUN falta vendor/autoload.php (VENDOR_SRC con composer.lock igual)" >&2
+		exit 6
+	fi
+fi
 
 while IFS=$'\t' read -r -a fields; do
 	id="${fields[0]}"
@@ -29,4 +40,5 @@ while IFS=$'\t' read -r -a fields; do
 			-e 's/TIEMPO: [0-9,.]* segundos/TIEMPO: <N> segundos/g' "$out/$id.$f"
 	done
 done < "$here/cases.tsv"
-echo "casos: $(wc -l < "$here/cases.tsv") salida: $out"
+vacios=$(grep -l "No se encuentra la carpeta de Toba" "$out"/*.stderr 2>/dev/null | wc -l || true)
+echo "casos: $(wc -l < "$here/cases.tsv") salida: $out vacuos_sin_launcher: $vacios"

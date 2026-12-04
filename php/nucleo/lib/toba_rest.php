@@ -108,6 +108,25 @@ class toba_rest
 			return new toba_rest_logger();
 		});
 
+		// Recurso o accion inexistente en la URL: la libreria lanza \Exception generica y el
+		// catch-all de procesar() la convierte en 500. La spec (contratos-api.md, seccion 5)
+		// declara 404 para un recurso inexistente: se traduce solo ese caso de ruteo.
+		$app->set_router(new class($app->container->lector_recursos, new \SIUToba\rest\lib\rest_instanciador()) extends \SIUToba\rest\lib\ruteador {
+			public function buscar_controlador($method, $url)
+			{
+				try {
+					return parent::buscar_controlador($method, $url);
+				} catch (\SIUToba\rest\lib\rest_error $e) {
+					throw $e;
+				} catch (\Exception $e) {
+					if (strpos($e->getMessage(), 'No se encuentra el ') === 0) {
+						throw new \SIUToba\rest\lib\rest_error(404, 'Recurso no encontrado');
+					}
+					throw $e;
+				}
+			}
+		});
+
 		$autenticaciones = $this->get_metodos_autenticacion();
 		$modelo_proyecto = $this->get_modelo_proyecto();
 
