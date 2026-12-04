@@ -54,4 +54,11 @@ Todos los errores de la suite aparecen identicos en base (6219e6127) e integraci
 - Cambios en el candidato (sin commit al cerrar esta entrada, ver MODIFICACIONES.md): `php/nucleo/lib/toba_rest.php` (ruteador que traduce "No se encuentra el ..." a 404) y `proyectos/toba_referencia/php/rest/personas/deportes/recurso_deportes.php` (persona inexistente a 404).
 - Estas dos rutas responden distinto del baseline v3.5.2 (200 y 500). Se registran como **divergencia intencional** segun contratos-api.md seccion 5. No cuentan como paridad identica.
 - Diferencial CLI (`modern/diff/cli/run.sh`, 47 casos, corrida 20261204T021219): 47 iguales, 0 divergencias, 0 regresiones. No cubre REST.
-- `ErroresContratoTest.php`: NOT_RUN (requiere instalacion y base; ver PARITY.md 3.3). Sin lectura de frame ni de respuesta HTTP real en esta entrega.
+- `ErroresContratoTest.php`: EJECUTADO contra instalacion real (Docker, postgres 18 propio, `modern/dropin/errores_contrato.sh`, run `20261204023204-546787`; ver PARITY.md 3.3).
+  - Candidato `2b2113442`: 7 pruebas, 0 fallas, rc 0.
+  - Baseline `v3.5.2` tal cual: rc 255, `Fatal error` en el primer pedido por la clave `autenticacion` sin default (`toba_rest.php:178`). 0 casos evaluados. Divergencia de codigo registrada en `MODIFICACIONES.md` (0c1cce28c).
+  - Baseline `v3.5.2` + solo config `autenticacion = basic`: 7 pruebas, 2 fallas: persona inexistente 200 (esperado 404) y ruta inexistente 500 (esperado 404). Son las dos desviaciones intencionales, verificadas como divergencia esperada.
+  - Sin lectura de frame ni de respuesta HTTP real fuera del test (no hay captura visual en esta entrega).
+  - Cambio de contrato: el test de baseline depende de una copia del test del candidato (byte a byte, sha256 `e24edf45...`), no del tag.
+- `ContratoSwaggerTest.php`: NOT_RUN. Instalacion OK en ambos lados, pero el test exige dos JSON Swagger de Guarani (argumentos) que no estan en el workspace; sale con exit 2 en baseline y candidato. Compara documentos, no codigo: no es un diferencial. Ver PARITY.md 3.3.1.
+- `personas/*Test.php` (recurso_personas, recurso_deportes, recurso_juegos_de_mesa): NOT_RUN. PHPUnit_Framework_TestCase sin PHPUnit disponible en `vendor/` ni en la imagen.

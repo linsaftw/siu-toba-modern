@@ -1,6 +1,6 @@
 # Paridad verificada: SIU-Toba baseline vs candidato
 
-Fecha: 2026-12-03. Baseline: `6219e6127` (v3.5.2 + compat) y v3.4.3 (`e7efa797e`, con parche de compat sin commit). Candidato: `modernization/integration` = `191fb6547`.
+Fecha: 2026-12-03. Baseline: `6219e6127` (v3.5.2 + compat) y v3.4.3 (`e7efa797e`, con parche de compat sin commit). Candidato: `modernization/integration` = `2b2113442` (HEAD del worktree `siu-toba-wt-integration`, 2026-12-04; el valor anterior `191fb6547` queda obsoleto).
 
 ## 1. Suite upstream (`modern/scripts/baseline.sh`, categorias y `todas`)
 
@@ -81,12 +81,29 @@ Verificados (sin cambios en esta seccion; ver 3.2): endpoints web 13 y comandos 
 
 ### 3.3 REST y prueba de contrato de errores (2026-12-04)
 
-- `proyectos/toba_referencia/test/rest/ErroresContratoTest.php`: NOT_RUN. Requiere instalacion Toba creada y base de datos accesible (su cabecera lo indica). En el intento de 3.5.2 la instalacion interactiva termino por EOF (`.artifacts/3.5.2/06-install.log`), asi que no se pudo levantar la instancia en esta entrega.
-- `php -l` PASS sobre `php/nucleo/lib/toba_rest.php`, `recurso_deportes.php` y `ErroresContratoTest.php` (imagen `siu-toba-php83:local`).
-- Desviaciones intencionales registradas en `MODIFICACIONES.md` (seccion 2026-12-04): persona inexistente 200 a 404; ruta inexistente 500 a 404. No se cuentan como paridad identica.
+- Metodo (no interactivo, sin stdin): `modern/dropin/errores_contrato.sh` (en el worktree de integracion). Instalacion con `php bin/toba instalacion instalar ... --alias-nucleo toba --schema-toba desarrollo --no-interactive`. Sin `--alias-nucleo` el instalador pide "Nombre del Alias" por stdin y con stdin cerrado termina en EOF (`.artifacts/3.5.2/06-install.log`). Postgres 18 propio en `127.0.0.1:7741`, contenedor `toba-errc-pg-<run>`, removido al final. Imagen PHP: `siu-toba-baseline:3.5.2`. Bajo `.artifacts/heavy.lock`.
+- Gate de instalacion: el exit code NO es confiable. En una corrida previa `instalar` y `proyecto cargar` salieron 0 con `ERROR ejecutando SQL` en el log (base ya creada por el instalador). El script exige: sin `ERROR` en el log y `apex_proyecto` presente en `desarrollo`.
+- Fuentes: baseline `v3.5.2` = `acb20a865`; candidato `2b2113442` (integracion, HEAD del worktree). El `ErroresContratoTest.php` no existe en el tag: se copio byte a byte del candidato (sha256 `e24edf45...`) al arbol baseline. Solo ese archivo de test.
+- Artefactos: `.artifacts/errcontrato/20261204023204-546787/` del worktree de integracion (`RESULTADOS.txt`, `out-base/`, `out-base-autent/`, `out-cand/`).
+
+| Variante | Instalacion (gate) | ErroresContratoTest | Resultado |
+|---|---|---|---|
+| baseline `v3.5.2`, codigo y config tal cual instalada | OK | rc 255 | `Fatal error` en el primer pedido (`toba_ini::get('autenticacion')` sin default, `toba_rest.php:178`). 0 casos evaluados |
+| baseline `v3.5.2` + solo config `autenticacion = basic` en `rest/servidor.ini` (sin cambio de codigo) | OK (misma base) | rc 1 | 7 pruebas, 2 fallas: persona inexistente responde 200 (esperado 404); ruta inexistente responde 500 (esperado 404). 5 ok |
+| candidato `2b2113442` | OK | rc 0 | 7 pruebas, 0 fallas |
+
+- Las dos fallas del baseline son las desviaciones 404 intencionales (`MODIFICACIONES.md`, seccion 2026-12-04): divergencia esperada, no paridad identica. Coinciden con lo declarado en el commit.
+- Divergencia adicional, distinta de los 404: el baseline sin la clave `autenticacion` aborta con `Fatal error`; el candidato usa `basic` por defecto (`0c1cce28c`, documentado en `MODIFICACIONES.md`, seccion `toba_rest.php`, `get_metodos_autenticacion()`). Es un cambio de producto intencional, no regresion.
+- `php -l` PASS sobre `php/nucleo/lib/toba_rest.php`, `recurso_deportes.php` y `ErroresContratoTest.php` (imagen `siu-toba-php83:local`, corrida anterior).
+
+#### 3.3.1 Otros tests REST del arbol (2026-12-04)
+
+- `ContratoSwaggerTest.php`: NOT_RUN. Ejecutado con `TEST_REL=... modern/dropin/errores_contrato.sh` (run `20261204032101-1000736`, instalacion OK en ambos lados). Sale con exit 2 en ambos: `uso: php ContratoSwaggerTest.php <guarani_v1.json> <guarani_v2.json>`. Requiere los dos Swagger de Guarani v1/v2, que no estan versionados en ningun repo del workspace. El test compara esos JSON, no el codigo Toba, asi que no es un diferencial baseline vs candidato: el resultado seria igual por construccion. Pendiente: aportar los JSON (fuera del repo) y correrlo solo como control de documentacion.
+- `personas/recurso_personasTest.php`, `personas/deportes/recurso_deportesTest.php`, `personas/juegos_de_mesa/recurso_juegos_de_mesaTest.php`: NOT_RUN. Heredan `PHPUnit_Framework_TestCase` (`nucleo/lib/rest/rest_test_case.php`) y no hay PHPUnit en `vendor/` (`vendor/bin` solo tiene lint) ni en la imagen `siu-toba-baseline:3.5.2`. Pendiente: runner PHPUnit 4/5 en un contenedor propio, sin tocar `composer.lock`.
+- Corpus nuevo de metadatos/sesion/CLI: NOT_RUN en esta entrega (no se agregaron casos).
 
 ## Pendiente
 
 - Esquema, auth y personalizacion contra candidato: NOT_RUN.
-- REST y `ErroresContratoTest.php` contra instalacion real: NOT_RUN (ver 3.3).
+- `ErroresContratoTest.php` contra instalacion real: ejecutado (ver 3.3). REST completo: ContratoSwaggerTest y los tres `recurso_*Test` NOT_RUN (ver 3.3.1).
 - Verificacion por simbolo: mapear tests y artefactos a simbolos de `symbols.json`.
