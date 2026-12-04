@@ -1,6 +1,32 @@
 <?php
+/* Shim PHP 7+: los Error no los atrapa SimpleTest 1.3; se reportan como excepcion del caso (ver proyectos/toba_testing/php/testing/test_toba.php). */
+if (!class_exists('toba_invoker_errores', false)) {
+class toba_invoker_errores extends SimpleInvokerDecorator
+{
+    function invoke($method)
+    {
+        try {
+            parent::invoke($method);
+        } catch (Error $e) {
+            $this->getTestCase()->exception($e);
+            try {
+                $this->getTestCase()->tearDown();
+            } catch (Throwable $t) {
+            }
+        }
+    }
+}
+}
+
 class toba_test extends UnitTestCase
 {
+	function createInvoker()
+	{
+		return new SimpleErrorTrappingInvoker(
+			new toba_invoker_errores(new SimpleExceptionTrappingInvoker(new SimpleInvoker($this)))
+		);
+	}
+
 	protected $separar_pruebas=false;
 
 	function separar_pruebas($estado=false)
@@ -68,6 +94,12 @@ class toba_test extends UnitTestCase
 	}
 
 
+	/* Shim simpletest 1.3: assertExpectation() paso a llamarse assert() (misma semantica). */
+	function assertExpectation($expectation, $compare, $message = '%s')
+	{
+		return $this->assert($expectation, $compare, $message);
+	}
+
 	function assertEqualArray($first, $second, $message = "%s") {
 		return $this->assertExpectation(
 				new EqualArrayExpectation($first),
@@ -89,7 +121,7 @@ class EqualArrayExpectation extends SimpleExpectation
 
 
     function __construct($value, $message = '%s') {
-        $this->SimpleExpectation($message);
+        parent::__construct($message);
         $this->_value = $value;
     }
 

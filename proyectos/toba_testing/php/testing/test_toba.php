@@ -1,6 +1,43 @@
 <?php
+/* Shim: test_objetos llama a la funcion global ejecutar_sql(), inexistente en v3.4.3 y v3.5.2.
+ * Se mapea a ejecutar_fuente() (misma firma de SQL). Solo existe en el runner de tests. */
+if (!function_exists('ejecutar_sql')) {
+    function ejecutar_sql($sentencias, $id_fuente = null)
+    {
+        return ejecutar_fuente($sentencias, $id_fuente);
+    }
+}
+
+/* Shim PHP 7+: un Error (TypeError, metodo o clase inexistente) no es Exception y SimpleTest 1.3
+ * (SimpleExceptionTrappingInvoker) no lo atrapa: el proceso entero moria en el primer caso roto.
+ * Aqui se reporta como excepcion inesperada del caso (misma salida que exception()) y se sigue. */
+if (!class_exists('toba_invoker_errores', false)) {
+class toba_invoker_errores extends SimpleInvokerDecorator
+{
+    function invoke($method)
+    {
+        try {
+            parent::invoke($method);
+        } catch (Error $e) {
+            $this->getTestCase()->exception($e);
+            try {
+                $this->getTestCase()->tearDown();
+            } catch (Throwable $t) {
+            }
+        }
+    }
+}
+}
+
 abstract class test_toba extends UnitTestCase
 {
+    function createInvoker()
+    {
+        return new SimpleErrorTrappingInvoker(
+            new toba_invoker_errores(new SimpleExceptionTrappingInvoker(new SimpleInvoker($this)))
+        );
+    }
+
 	function tearDown()
 	{
 		$this->restaurar_estado($this->sentencias_restauracion());
@@ -22,7 +59,7 @@ abstract class test_toba extends UnitTestCase
 		}
 	}
 
-	function run(&$reporter)
+	function run($reporter)
     {
 		$this->pre_run();
 		parent::run($reporter);
@@ -51,6 +88,12 @@ abstract class test_toba extends UnitTestCase
 	}
 
 
+    /* Shim simpletest 1.3: assertExpectation() paso a llamarse assert() (misma semantica). */
+    function assertExpectation($expectation, $compare, $message = '%s')
+    {
+        return $this->assert($expectation, $compare, $message);
+    }
+
     function assertEqualArray($first, $second, $message = "%s") {
         return $this->assertExpectation(
                 new EqualArrayExpectation($first),
@@ -66,8 +109,8 @@ class EqualArrayExpectation extends SimpleExpectation
     var $_value;
 
 
-    function EqualArrayExpectation($value, $message = '%s') {
-        $this->SimpleExpectation($message);
+    function __construct($value, $message = '%s') {
+        parent::__construct($message);
         $this->_value = $value;
     }
 

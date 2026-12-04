@@ -147,7 +147,21 @@ class toba_test_lista_casos
 		}
 	}	
 	
-	static function get_archivos($handle, $path) 
+	/**
+	 * Shim PHP 8.x: call_user_func(array(clase, 'get_descripcion')) sobre un metodo no estatico
+	 * es un Error desde PHP 8.0. Si el metodo es estatico se invoca tal cual; si no, se invoca
+	 * sobre una instancia creada sin argumentos (igual que el runner al instanciar cada caso).
+	 */
+	static function get_descripcion_caso($clase)
+	{
+		$metodo = new ReflectionMethod($clase, 'get_descripcion');
+		if ($metodo->isStatic()) {
+			return $metodo->invoke(null);
+		}
+		return $metodo->invoke(new $clase());
+	}
+
+	static function get_archivos($handle, $path)
 	{
 		$casos = array();
 		while (false !== ($file = readdir($handle))) { 
@@ -159,7 +173,7 @@ class toba_test_lista_casos
 							$pos_punto = strripos($file_interno, "."); 
 							$nombre_clase = substr($file_interno, 0, $pos_punto);
 							require_once("$path_completo/$file_interno");
-							$nombre = call_user_func(array($nombre_clase, "get_descripcion"));
+							$nombre = self::get_descripcion_caso($nombre_clase);
 							if ($nombre == '') {
 								$nombre = $nombre_clase;
 							}

@@ -27,7 +27,7 @@ class test_dt_clave_simple extends base_test_datos
 	//-- Mostrar Informacion
 	//----------------------------------------------
 
-	function dump($mensaje="Info")
+	function dump($mensaje="Info", $message=false)
 	{
 		$this->dt->info();
 	}
