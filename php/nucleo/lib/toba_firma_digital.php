@@ -62,7 +62,7 @@ class toba_firma_digital
 		if (! file_exists($pem_ca)) {
 			throw new toba_error('El certificado raiz no existe o no es accesible.', "Archivo '$pem_ca'");
 		}
-		$archivo_temp = toba::proyecto()->get_path_temp().'/'.md5(uniqid(time()));
+		$archivo_temp = toba::proyecto()->get_path_temp().'/'.bin2hex(random_bytes(16));
 		file_put_contents($archivo_temp, $certificado);		
 		$comando = "openssl verify -CAfile $pem_ca $archivo_temp";
 		$output = toba_manejador_procesos::ejecutar($comando, $stdout, $stderr);
@@ -92,7 +92,7 @@ class toba_firma_digital
 	 */
 	static function pdf_add_attachments($archivo_pdf, $paths_attachments, $pagina = null)
 	{
-		$archivo_temp = toba::proyecto()->get_path_temp().'/'.md5(uniqid(time()));
+		$archivo_temp = toba::proyecto()->get_path_temp().'/'.bin2hex(random_bytes(16));
 		$stdout = null;
 		$stderr = null;
 		$paths = implode(" ", $paths_attachments);
@@ -119,7 +119,7 @@ class toba_firma_digital
 	 */
 	static function pdf_get_attachments($archivo_pdf, $patron = null)
 	{
-		$carpeta_temp = toba::proyecto()->get_path_temp().'/'.md5(uniqid(time()));
+		$carpeta_temp = toba::proyecto()->get_path_temp().'/'.bin2hex(random_bytes(16));
 		if (! file_exists($carpeta_temp)) {
 			if (! mkdir($carpeta_temp)) {
 				throw new toba_error("No fue posible extraer los XML del pdf", "Error al intentar crear carpeta temporal $carpeta_temp . Verifique permisos");
