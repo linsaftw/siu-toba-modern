@@ -1,0 +1,23 @@
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+API-Version: v1.0
+Date: Sat, 05 Dec 2026 13:12:20 GMT
+Connection: close
+Transfer-Encoding: chunked
+
+181
+{
+    "error": 400,
+    "mensaje": "400 Bad Request",
+    "descripcion": "Error en la validación del recurso",
+    "detalle": {
+        "nombre": [
+            "El campo 'nombre' es obligatoio."
+        ],
+        "fecha_nacimiento": [
+            "El campo 'fecha_nacimiento' debe ser una fecha. Se recibió '2001-02-30'. Parámetros:  (\n  'format' => 'Y-m-d',\n)"
+        ]
+    }
+}
+0
+

@@ -1,0 +1,8 @@
+POST /toba_referencia/3.5/rest/personas HTTP/1.1
+Host: 127.0.0.1:18081
+Connection: close
+Authorization: Basic cGFycmVzdDpwYXJzaW50ZXRpY28=
+Content-Type: application/json
+Content-Length: 45
+
+{"nombre":"","fecha_nacimiento":"2001-02-30"}

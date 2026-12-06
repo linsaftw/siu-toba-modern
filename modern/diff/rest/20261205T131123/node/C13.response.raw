@@ -1,0 +1,36 @@
+HTTP/1.1 200 OK
+Content-Type: application/json
+API-Version: v1.0
+Date: Sat, 05 Dec 2026 13:12:19 GMT
+Connection: close
+Transfer-Encoding: chunked
+
+1b2
+[
+    {
+        "juego": 1,
+        "dia_semana": 0,
+        "hora_inicio": 17,
+        "hora_fin": 19
+    },
+    {
+        "juego": 2,
+        "dia_semana": 1,
+        "hora_inicio": 17,
+        "hora_fin": 19
+    },
+    {
+        "juego": 6,
+        "dia_semana": 1,
+        "hora_inicio": 17,
+        "hora_fin": 19
+    },
+    {
+        "juego": 8,
+        "dia_semana": 1,
+        "hora_inicio": 17,
+        "hora_fin": 19
+    }
+]
+0
+

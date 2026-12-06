@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Content-Type: application/json
+API-Version: v1.0
+Cantidad-Registros: 2
+Date: Sat, 05 Dec 2026 13:12:19 GMT
+Connection: close
+Transfer-Encoding: chunked
+
+63
+[
+    {
+        "id": 2,
+        "nombre": "Jose",
+        "fecha_nacimiento": "2000-05-08"
+    }
+]
+0
+

@@ -1,0 +1,21 @@
+HTTP/1.1 200 OK
+Host: 127.0.0.1:18080
+Date: Sat, 05 Dec 2026 13:12:17 GMT
+Connection: close
+X-Powered-By: PHP/8.3.37
+Content-Type: application/json
+API-Version: v1.0
+Cantidad-Registros: 2
+
+[
+    {
+        "id": 1,
+        "nombre": "Horacio",
+        "fecha_nacimiento": "2000-03-03"
+    },
+    {
+        "id": 2,
+        "nombre": "Jose",
+        "fecha_nacimiento": "2000-05-08"
+    }
+]

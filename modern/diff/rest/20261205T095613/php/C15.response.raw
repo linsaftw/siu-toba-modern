@@ -1,0 +1,21 @@
+HTTP/1.1 400 Bad Request
+Host: 127.0.0.1:18080
+Date: Sat, 05 Dec 2026 12:59:47 GMT
+Connection: close
+X-Powered-By: PHP/8.3.37
+Content-Type: application/json
+API-Version: v1.0
+
+{
+    "error": 400,
+    "mensaje": "400 Bad Request",
+    "descripcion": "Error en la validaci\u00f3n del recurso",
+    "detalle": {
+        "nombre": [
+            "El campo 'nombre' es obligatoio."
+        ],
+        "fecha_nacimiento": [
+            "El campo 'fecha_nacimiento' debe ser una fecha. Se recibi\u00f3 '2001-02-30'. Par\u00e1metros:  (\n  'format' => 'Y-m-d',\n)"
+        ]
+    }
+}

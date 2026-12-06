@@ -1,0 +1,10 @@
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Date: Sat, 05 Dec 2026 12:59:47 GMT
+Connection: close
+Transfer-Encoding: chunked
+
+91
+{"error":{"codigo":"VALIDACION","mensaje":"Datos de persona invalidos.","detalles":[{"campo":"campo_no_declarado","regla":"CAMPO_DESCONOCIDO"}]}}
+0
+

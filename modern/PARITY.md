@@ -12,7 +12,8 @@ Candidato de esta entrega: `modernization/integration` HEAD `a2ca592b7`. Baselin
 - Porcentaje sobre el total de `symbols.json` (43046, incluye vendor y 3ros): **422 / 43046 = 0.98%** (422 = 398 + 24 de CLI 11 y endpoints 13 de 3.3).
 - `php/3ros` (242 clases, 2137 metodos): 0 verificados. Cero archivos cambiados entre tag y candidato; no es objetivo de paridad de producto.
 - `vendor/` (3069 clases, 20502 metodos): 0 verificados. Mismo arbol en ambos lados; no es objetivo de paridad de producto.
-- CLI, 5 casos nuevos c12 a c16 (seccion 3.7.2): **5/5 iguales** (exit, stderr y stdout salvo la linea de tiempo).
+- CLI, 5 casos nuevos c12 a c16 (seccion 3.7.2): **5/5 iguales** (exit, stderr y stdout salvo la linea de tiempo). Esta cifra es de una corrida anterior; no se reprodujo en la corrida 20261204-node (ver abajo).
+- CLI, corrida `20261204-node` (`siu-toba-node/scripts/parity-cli.sh`, bateria `cli.tsv` + `cli_c12_c16.tsv`, baseline `siu-toba-baseline:3.5.2`): **exit igual 0/65, stdout igual 0/65**. El CLI Node (`siu-toba-node`) responde exit 2 con su uso (`versions|catalog|install-args|install-gate|parity`) a los 65 casos; el PHP responde exit 0. El CLI Node no ejecuta los comandos de Toba; la paridad CLI no esta lograda. Artefactos: `siu-toba-node/.artifacts/parity-cli-20261204-node/summary.tsv`.
 
 ## 1. Suite upstream (`modern/scripts/baseline.sh`, categorias y `todas`)
 
@@ -311,3 +312,34 @@ Denominadores (desde `modern/inventory/symbols.json`, agrupados por ruta del arc
 - Bateria HTTP y `toba test automaticos` con los flags nuevos de `side.sh`: NOT_RUN en esta entrega.
 - `ErroresContratoTest.php` contra instalacion real: ejecutado (ver 3.3). REST completo: ContratoSwaggerTest y los tres `recurso_*Test` NOT_RUN (ver 3.3.1).
 - Verificacion por simbolo: mapear tests y artefactos a simbolos de `symbols.json`.
+
+### 3.8 Contratos REST contra Node, captura real de ambos lados (RUN_ID 20261205T131123)
+
+Evidencia nueva: `modern/diff/rest/20261205T131123/` (`SUMMARY.tsv`, `DETALLE-normalizado.json`, `php/` y `node/` con bytes crudos por caso, `parity-rest.mjs`, `run.log`, `seed-personas.json` = fixture PG `referencia.ref_persona` y `ref_persona_juegos` volcado con psql).
+Evidencia anterior, inmutable: `modern/diff/rest/20261205T095613/` (0 PASS / 26 DIFF / 0 BLOCKED).
+PHP: baseline `siu-toba-baseline:3.5.2` con `php -S` + router, app sintetica `siu-par-app`, PG sintetico `siu-par-pg`. Auth `basic` con `parrest` de `servidor_usuarios.ini` (sintetico).
+Node: `packages/rest` (`src/app.ts`, `auth.ts`, `ruteador.ts`, `filter.ts`, `personas-adapter.ts`, `validation.ts`), servido por `src/cli.ts` con repositorio en memoria sembrado desde `seed-personas.json`.
+
+Normalizacion explicita (minima, identica a la corrida anterior salvo los puntos 4 y 5):
+1. status exacto; cabeceras `Content-Type` (media), `Cantidad-Registros`, `WWW-Authenticate` (presencia), `API-Version`, lineas malformadas.
+2. cuerpo JSON canonico (claves ordenadas); `id` enmascarado como `<ID>` (numero o cadena numerica; PHP devuelve el id de insercion como cadena).
+3. ids de POST propios de cada lado (captura del id devuelto).
+4. (nuevo) respuestas 204: cuerpo normalizado a vacio; PHP escribe `""` y Toba no define contenido para 204.
+5. (nuevo) `descripcion` de rest_error compara la ruta real del recurso en el contenedor PHP (`/app/proyectos/toba_referencia/php/rest/personas/recurso_personas.php`), que el Node recibe por configuracion; no se enmascara.
+
+Resultado: **26 contratos comparados, 26 PASS, 0 DIFF, 0 BLOCKED** (`TOTAL 26 PASS 26 DIFF 0`).
+
+| Contrato | Casos | Veredicto | Evidencia |
+|---|---|---|---|
+| autenticacion | C01-C03 | PASS | sin credencial y credencial mala: 401 + `WWW-Authenticate` + cuerpo `{"mensaje":"autenticaci�n cancelada"}`; credencial valida: 200 |
+| paginado_headers | C04-C05 | PASS | 200, `Cantidad-Registros` 2, `API-Version` v1.0 |
+| filtros_listado | C06 | PASS | `nombre=contiene;Hor` devuelve 1 fila (ILIKE con comodines `%`/`_` del PHP) |
+| errores_listado | C07-C08 | PASS | C07 400 con cuerpo rest_error; C08 `limit=abc` 200 (limit no numerico se ignora) |
+| serializacion_recurso | C09, C12, C13, C18 | PASS | 200; `/personas/confoto` y `/juegos` identicos |
+| errores_recurso | C10, C11, C21, C23, C24 | PASS | 404 con `No se pudo encontrar el recurso en el servidor` |
+| escritura | C14-C17, C19, C20, C22 | PASS | 201 `{"id":"<ID>"}`, 400 validacion (cuerpo `errores`), 204 sin cuerpo |
+| errores_ruta | C25, C26 | PASS | PHP 500 `No se encuentra el metodo get_zzz_list` / `patch_list` con `Error Interno en el servidor:`; Node identico |
+
+Lectura: no quedan divergencias en los 26 casos capturados. La linea `Error Inesperado` malformada descrita en `toba_nucleo::echoErrorFormatoJson` no aparece en ninguna captura (solo existe en el codigo fuente); no esta portada como caso y queda sin verificar en vivo.
+Siguiente paso: capturar el camino `\Error` de PHP (cuerpo escalar JSON en POST) para verificar `echoErrorFormatoJson` en vivo.
+

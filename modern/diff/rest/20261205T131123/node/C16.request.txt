@@ -1,0 +1,8 @@
+POST /toba_referencia/3.5/rest/personas HTTP/1.1
+Host: 127.0.0.1:18081
+Connection: close
+Authorization: Basic cGFycmVzdDpwYXJzaW50ZXRpY28=
+Content-Type: application/json
+Content-Length: 37
+
+{"nombre":"X","campo_no_declarado":1}

@@ -1,0 +1,10 @@
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Date: Sat, 05 Dec 2026 12:59:47 GMT
+Connection: close
+Transfer-Encoding: chunked
+
+97
+{"error":{"codigo":"VALIDACION","mensaje":"Parametros de listado invalidos.","detalles":[{"campo":"nombre","regla":"FILTRO_FORMATO_condicion;valor"}]}}
+0
+

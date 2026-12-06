@@ -1,0 +1,13 @@
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:18080
+Date: Sat, 05 Dec 2026 13:12:19 GMT
+Connection: close
+X-Powered-By: PHP/8.3.37
+Content-Type: application/json
+API-Version: v1.0
+
+{
+    "error": 404,
+    "mensaje": "404 Not Found",
+    "descripcion": "No se pudo encontrar el recurso en el servidor"
+}

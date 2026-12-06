@@ -1,0 +1,27 @@
+caso	contrato	peticion	status_php	status_node	veredicto	diferencias	status_line_php	status_line_node
+C01	autenticacion	GET /personas	401	401	PASS	-	HTTP/1.1 401 Unauthorized	HTTP/1.1 401 Unauthorized
+C02	autenticacion	GET /personas	401	401	PASS	-	HTTP/1.1 401 Unauthorized	HTTP/1.1 401 Unauthorized
+C03	autenticacion	GET /personas	200	200	PASS	-	HTTP/1.1 200 OK	HTTP/1.1 200 OK
+C04	paginado_headers	GET /personas	200	200	PASS	-	HTTP/1.1 200 OK	HTTP/1.1 200 OK
+C05	paginado_headers	GET /personas?limit=1&page=2	200	200	PASS	-	HTTP/1.1 200 OK	HTTP/1.1 200 OK
+C06	filtros_listado	GET /personas?nombre=contiene;Hor	200	200	PASS	-	HTTP/1.1 200 OK	HTTP/1.1 200 OK
+C07	errores_listado	GET /personas?nombre=sinpuntoycoma	400	400	PASS	-	HTTP/1.1 400 Bad Request	HTTP/1.1 400 Bad Request
+C08	errores_listado	GET /personas?limit=abc	200	200	PASS	-	HTTP/1.1 200 OK	HTTP/1.1 200 OK
+C09	serializacion_recurso	GET /personas/1	200	200	PASS	-	HTTP/1.1 200 OK	HTTP/1.1 200 OK
+C10	errores_recurso	GET /personas/999999	404	404	PASS	-	HTTP/1.1 404 Not Found	HTTP/1.1 404 Not Found
+C11	errores_recurso	GET /personas/abc	404	404	PASS	-	HTTP/1.1 404 Not Found	HTTP/1.1 404 Not Found
+C12	serializacion_recurso	GET /personas/confoto	200	200	PASS	-	HTTP/1.1 200 OK	HTTP/1.1 200 OK
+C13	serializacion_recurso	GET /personas/1/juegos	200	200	PASS	-	HTTP/1.1 200 OK	HTTP/1.1 200 OK
+C14	escritura	POST /personas	201	201	PASS	-	HTTP/1.1 201 Created	HTTP/1.1 201 Created
+C15	escritura	POST /personas	400	400	PASS	-	HTTP/1.1 400 Bad Request	HTTP/1.1 400 Bad Request
+C16	escritura	POST /personas	400	400	PASS	-	HTTP/1.1 400 Bad Request	HTTP/1.1 400 Bad Request
+C17	escritura	POST /personas	400	400	PASS	-	HTTP/1.1 400 Bad Request	HTTP/1.1 400 Bad Request
+C18	serializacion_recurso	GET /personas/5	200	200	PASS	-	HTTP/1.1 200 OK	HTTP/1.1 200 OK
+C19	escritura	PUT /personas/5	204	204	PASS	-	HTTP/1.1 204 No Content	HTTP/1.1 204 No Content
+C20	escritura	PUT /personas/5	400	400	PASS	-	HTTP/1.1 400 Bad Request	HTTP/1.1 400 Bad Request
+C21	errores_recurso	PUT /personas/999999	404	404	PASS	-	HTTP/1.1 404 Not Found	HTTP/1.1 404 Not Found
+C22	escritura	DELETE /personas/5	204	204	PASS	-	HTTP/1.1 204 No Content	HTTP/1.1 204 No Content
+C23	errores_recurso	GET /personas/5	404	404	PASS	-	HTTP/1.1 404 Not Found	HTTP/1.1 404 Not Found
+C24	errores_recurso	DELETE /personas/999999	404	404	PASS	-	HTTP/1.1 404 Not Found	HTTP/1.1 404 Not Found
+C25	errores_ruta	GET /personas/1/zzz	500	500	PASS	-	HTTP/1.1 500 Internal Server Error	HTTP/1.1 500 Internal Server Error
+C26	errores_ruta	PATCH /personas	500	500	PASS	-	HTTP/1.1 500 Internal Server Error	HTTP/1.1 500 Internal Server Error

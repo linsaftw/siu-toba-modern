@@ -1,0 +1,10 @@
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+Date: Sat, 05 Dec 2026 12:59:47 GMT
+Connection: close
+Transfer-Encoding: chunked
+
+53
+{"error":{"codigo":"NO_ENCONTRADO","mensaje":"No se pudo encontrar a la persona."}}
+0
+

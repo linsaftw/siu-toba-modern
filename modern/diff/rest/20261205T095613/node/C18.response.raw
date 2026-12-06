@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Sat, 05 Dec 2026 12:59:47 GMT
+Connection: close
+Transfer-Encoding: chunked
+
+3e
+{"id":3,"nombre":"SintetiUno","fecha_nacimiento":"1999-01-02"}
+0
+

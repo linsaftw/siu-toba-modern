@@ -1,0 +1,15 @@
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+API-Version: v1.0
+Date: Sat, 05 Dec 2026 13:12:19 GMT
+Connection: close
+Transfer-Encoding: chunked
+
+79
+{
+    "error": 404,
+    "mensaje": "404 Not Found",
+    "descripcion": "No se pudo encontrar el recurso en el servidor"
+}
+0
+

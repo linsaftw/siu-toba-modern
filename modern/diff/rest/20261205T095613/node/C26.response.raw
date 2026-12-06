@@ -1,0 +1,10 @@
+HTTP/1.1 405 Method Not Allowed
+Content-Type: application/json; charset=utf-8
+Date: Sat, 05 Dec 2026 12:59:47 GMT
+Connection: close
+Transfer-Encoding: chunked
+
+5d
+{"error":{"codigo":"METODO_NO_PERMITIDO","mensaje":"Metodo no permitido para este recurso."}}
+0
+

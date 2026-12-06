@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Content-Type: application/json
+API-Version: v1.0
+Date: Sat, 05 Dec 2026 13:12:19 GMT
+Connection: close
+Transfer-Encoding: chunked
+
+4e
+{
+    "id": 1,
+    "nombre": "Horacio",
+    "fecha_nacimiento": "2000-03-03"
+}
+0
+

@@ -1,0 +1,34 @@
+HTTP/1.1 200 OK
+Host: 127.0.0.1:18080
+Date: Sat, 05 Dec 2026 13:12:18 GMT
+Connection: close
+X-Powered-By: PHP/8.3.37
+Content-Type: application/json
+API-Version: v1.0
+
+[
+    {
+        "juego": 1,
+        "dia_semana": 0,
+        "hora_inicio": 17,
+        "hora_fin": 19
+    },
+    {
+        "juego": 2,
+        "dia_semana": 1,
+        "hora_inicio": 17,
+        "hora_fin": 19
+    },
+    {
+        "juego": 6,
+        "dia_semana": 1,
+        "hora_inicio": 17,
+        "hora_fin": 19
+    },
+    {
+        "juego": 8,
+        "dia_semana": 1,
+        "hora_inicio": 17,
+        "hora_fin": 19
+    }
+]

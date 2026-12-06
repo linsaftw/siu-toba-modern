@@ -1,0 +1,15 @@
+HTTP/1.1 500 Internal Server Error
+Content-Type: application/json
+API-Version: v1.0
+Date: Sat, 05 Dec 2026 13:12:20 GMT
+Connection: close
+Transfer-Encoding: chunked
+
+102
+{
+    "error": 500,
+    "mensaje": "500 Internal Server Error",
+    "descripcion": "Error Interno en el servidor: No se encuentra el metodo get_zzz_list en la clase /app/proyectos/toba_referencia/php/rest/personas/recurso_personas.php. ¿Ruta mal formada?"
+}
+0
+

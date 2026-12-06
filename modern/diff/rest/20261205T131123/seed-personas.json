@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "nombre": "Horacio",
+    "fecha_nacimiento": "2000-03-03",
+    "juegos": [
+      { "juego": 1, "dia_semana": 0, "hora_inicio": 17, "hora_fin": 19 },
+      { "juego": 2, "dia_semana": 1, "hora_inicio": 17, "hora_fin": 19 },
+      { "juego": 6, "dia_semana": 1, "hora_inicio": 17, "hora_fin": 19 },
+      { "juego": 8, "dia_semana": 1, "hora_inicio": 17, "hora_fin": 19 }
+    ]
+  },
+  {
+    "id": 2,
+    "nombre": "Jose",
+    "fecha_nacimiento": "2000-05-08",
+    "juegos": [
+      { "juego": 5, "dia_semana": 0, "hora_inicio": 17, "hora_fin": 19 },
+      { "juego": 7, "dia_semana": 1, "hora_inicio": 17, "hora_fin": 19 },
+      { "juego": 8, "dia_semana": 1, "hora_inicio": 17, "hora_fin": 19 }
+    ]
+  }
+]

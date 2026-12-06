@@ -1,0 +1,29 @@
+caso	contrato	peticion	status_php	status_node	veredicto	diferencias	status_line_php	status_line_node
+C01	autenticacion	GET /personas	401	200	DIFF	status 401 != 200 ; cantidad-registros null != "2" ; www-authenticate(presente) true != false ; api-version "v1.0" != null ; cuerpo	HTTP/1.1 401 Unauthorized	HTTP/1.1 200 OK
+C02	autenticacion	GET /personas	401	200	DIFF	status 401 != 200 ; cantidad-registros null != "2" ; www-authenticate(presente) true != false ; api-version "v1.0" != null ; cuerpo	HTTP/1.1 401 Unauthorized	HTTP/1.1 200 OK
+C03	autenticacion	GET /personas	200	200	DIFF	api-version "v1.0" != null	HTTP/1.1 200 OK	HTTP/1.1 200 OK
+C04	paginado_headers	GET /personas	200	200	DIFF	api-version "v1.0" != null	HTTP/1.1 200 OK	HTTP/1.1 200 OK
+C05	paginado_headers	GET /personas?limit=1&page=2	200	200	DIFF	api-version "v1.0" != null	HTTP/1.1 200 OK	HTTP/1.1 200 OK
+C06	filtros_listado	GET /personas?nombre=contiene;Hor	200	200	DIFF	api-version "v1.0" != null	HTTP/1.1 200 OK	HTTP/1.1 200 OK
+C07	errores_listado	GET /personas?nombre=sinpuntoycoma	400	400	DIFF	api-version "v1.0" != null ; cuerpo	HTTP/1.1 400 Bad Request	HTTP/1.1 400 Bad Request
+C08	errores_listado	GET /personas?limit=abc	200	400	DIFF	status 200 != 400 ; cantidad-registros "2" != null ; api-version "v1.0" != null ; cuerpo	HTTP/1.1 200 OK	HTTP/1.1 400 Bad Request
+C09	serializacion_recurso	GET /personas/1	200	200	DIFF	api-version "v1.0" != null	HTTP/1.1 200 OK	HTTP/1.1 200 OK
+C10	errores_recurso	GET /personas/999999	404	404	DIFF	api-version "v1.0" != null ; cuerpo	HTTP/1.1 404 Not Found	HTTP/1.1 404 Not Found
+C11	errores_recurso	GET /personas/abc	404	404	DIFF	api-version "v1.0" != null ; cuerpo	HTTP/1.1 404 Not Found	HTTP/1.1 404 Not Found
+C12	serializacion_recurso	GET /personas/confoto	200	200	DIFF	api-version "v1.0" != null	HTTP/1.1 200 OK	HTTP/1.1 200 OK
+C13	serializacion_recurso	GET /personas/1/juegos	200	200	DIFF	api-version "v1.0" != null ; cuerpo	HTTP/1.1 200 OK	HTTP/1.1 200 OK
+C14	escritura	POST /personas	201	201	DIFF	api-version "v1.0" != null ; cuerpo	HTTP/1.1 201 Created	HTTP/1.1 201 Created
+C15	escritura	POST /personas	400	400	DIFF	api-version "v1.0" != null ; cuerpo	HTTP/1.1 400 Bad Request	HTTP/1.1 400 Bad Request
+C16	escritura	POST /personas	400	400	DIFF	api-version "v1.0" != null ; cuerpo	HTTP/1.1 400 Bad Request	HTTP/1.1 400 Bad Request
+C17	escritura	POST /personas	400	400	DIFF	api-version "v1.0" != null ; cuerpo	HTTP/1.1 400 Bad Request	HTTP/1.1 400 Bad Request
+C18	serializacion_recurso	GET /personas/3	200	200	DIFF	api-version "v1.0" != null	HTTP/1.1 200 OK	HTTP/1.1 200 OK
+C19	escritura	PUT /personas/3	204	204	DIFF	content-type(media) "application/json" != null ; api-version "v1.0" != null ; cuerpo	HTTP/1.1 204 No Content	HTTP/1.1 204 No Content
+C20	escritura	PUT /personas/3	400	400	DIFF	api-version "v1.0" != null ; cuerpo	HTTP/1.1 400 Bad Request	HTTP/1.1 400 Bad Request
+C21	errores_recurso	PUT /personas/999999	404	404	DIFF	api-version "v1.0" != null ; cuerpo	HTTP/1.1 404 Not Found	HTTP/1.1 404 Not Found
+C22	escritura	DELETE /personas/3	204	204	DIFF	content-type(media) "application/json" != null ; api-version "v1.0" != null ; cuerpo	HTTP/1.1 204 No Content	HTTP/1.1 204 No Content
+C23	errores_recurso	GET /personas/3	404	404	DIFF	api-version "v1.0" != null ; cuerpo	HTTP/1.1 404 Not Found	HTTP/1.1 404 Not Found
+C24	errores_recurso	DELETE /personas/999999	404	404	DIFF	api-version "v1.0" != null ; cuerpo	HTTP/1.1 404 Not Found	HTTP/1.1 404 Not Found
+C25	errores_ruta	GET /personas/1/zzz	500	404	DIFF	status 500 != 404 ; api-version "v1.0" != null ; cuerpo	HTTP/1.1 500 Internal Server Error	HTTP/1.1 404 Not Found
+C26	errores_ruta	PATCH /personas	500	405	DIFF	status 500 != 405 ; api-version "v1.0" != null ; cuerpo	HTTP/1.1 500 Internal Server Error	HTTP/1.1 405 Method Not Allowed
+
+TOTAL 26 PASS 0 DIFF 26

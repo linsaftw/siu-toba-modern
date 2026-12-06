@@ -1,0 +1,834 @@
+[
+  {
+    "caso": "C01",
+    "contrato": "autenticacion",
+    "php": {
+      "status": 401,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": true,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"mensaje\":\"autenticaci�n cancelada\"}"
+      }
+    },
+    "node": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": "2",
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "[{\"fecha_nacimiento\":\"2000-03-03\",\"id\":\"<ID>\",\"nombre\":\"Horacio\"},{\"fecha_nacimiento\":\"2000-05-08\",\"id\":\"<ID>\",\"nombre\":\"Jose\"}]"
+      }
+    }
+  },
+  {
+    "caso": "C02",
+    "contrato": "autenticacion",
+    "php": {
+      "status": 401,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": true,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"mensaje\":\"autenticaci�n cancelada\"}"
+      }
+    },
+    "node": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": "2",
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "[{\"fecha_nacimiento\":\"2000-03-03\",\"id\":\"<ID>\",\"nombre\":\"Horacio\"},{\"fecha_nacimiento\":\"2000-05-08\",\"id\":\"<ID>\",\"nombre\":\"Jose\"}]"
+      }
+    }
+  },
+  {
+    "caso": "C03",
+    "contrato": "autenticacion",
+    "php": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": "2",
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "[{\"fecha_nacimiento\":\"2000-03-03\",\"id\":\"<ID>\",\"nombre\":\"Horacio\"},{\"fecha_nacimiento\":\"2000-05-08\",\"id\":\"<ID>\",\"nombre\":\"Jose\"}]"
+      }
+    },
+    "node": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": "2",
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "[{\"fecha_nacimiento\":\"2000-03-03\",\"id\":\"<ID>\",\"nombre\":\"Horacio\"},{\"fecha_nacimiento\":\"2000-05-08\",\"id\":\"<ID>\",\"nombre\":\"Jose\"}]"
+      }
+    }
+  },
+  {
+    "caso": "C04",
+    "contrato": "paginado_headers",
+    "php": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": "2",
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "[{\"fecha_nacimiento\":\"2000-03-03\",\"id\":\"<ID>\",\"nombre\":\"Horacio\"},{\"fecha_nacimiento\":\"2000-05-08\",\"id\":\"<ID>\",\"nombre\":\"Jose\"}]"
+      }
+    },
+    "node": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": "2",
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "[{\"fecha_nacimiento\":\"2000-03-03\",\"id\":\"<ID>\",\"nombre\":\"Horacio\"},{\"fecha_nacimiento\":\"2000-05-08\",\"id\":\"<ID>\",\"nombre\":\"Jose\"}]"
+      }
+    }
+  },
+  {
+    "caso": "C05",
+    "contrato": "paginado_headers",
+    "php": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": "2",
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "[{\"fecha_nacimiento\":\"2000-05-08\",\"id\":\"<ID>\",\"nombre\":\"Jose\"}]"
+      }
+    },
+    "node": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": "2",
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "[{\"fecha_nacimiento\":\"2000-05-08\",\"id\":\"<ID>\",\"nombre\":\"Jose\"}]"
+      }
+    }
+  },
+  {
+    "caso": "C06",
+    "contrato": "filtros_listado",
+    "php": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": "1",
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "[{\"fecha_nacimiento\":\"2000-03-03\",\"id\":\"<ID>\",\"nombre\":\"Horacio\"}]"
+      }
+    },
+    "node": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": "1",
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "[{\"fecha_nacimiento\":\"2000-03-03\",\"id\":\"<ID>\",\"nombre\":\"Horacio\"}]"
+      }
+    }
+  },
+  {
+    "caso": "C07",
+    "contrato": "errores_listado",
+    "php": {
+      "status": 400,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"descripcion\":\"Parámetro 'nombre' invalido. Se esperaba 'condicion;valor' y llego 'sinpuntoycoma'\",\"error\":400,\"mensaje\":\"400 Bad Request\"}"
+      }
+    },
+    "node": {
+      "status": 400,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"error\":{\"codigo\":\"VALIDACION\",\"detalles\":[{\"campo\":\"nombre\",\"regla\":\"FILTRO_FORMATO_condicion;valor\"}],\"mensaje\":\"Parametros de listado invalidos.\"}}"
+      }
+    }
+  },
+  {
+    "caso": "C08",
+    "contrato": "errores_listado",
+    "php": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": "2",
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "[{\"fecha_nacimiento\":\"2000-03-03\",\"id\":\"<ID>\",\"nombre\":\"Horacio\"},{\"fecha_nacimiento\":\"2000-05-08\",\"id\":\"<ID>\",\"nombre\":\"Jose\"}]"
+      }
+    },
+    "node": {
+      "status": 400,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"error\":{\"codigo\":\"VALIDACION\",\"detalles\":[{\"campo\":\"limit\",\"regla\":\"ENTERO_POSITIVO\"}],\"mensaje\":\"Parametros de listado invalidos.\"}}"
+      }
+    }
+  },
+  {
+    "caso": "C09",
+    "contrato": "serializacion_recurso",
+    "php": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"fecha_nacimiento\":\"2000-03-03\",\"id\":\"<ID>\",\"nombre\":\"Horacio\"}"
+      }
+    },
+    "node": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"fecha_nacimiento\":\"2000-03-03\",\"id\":\"<ID>\",\"nombre\":\"Horacio\"}"
+      }
+    }
+  },
+  {
+    "caso": "C10",
+    "contrato": "errores_recurso",
+    "php": {
+      "status": 404,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"descripcion\":\"No se pudo encontrar el recurso en el servidor\",\"error\":404,\"mensaje\":\"404 Not Found\"}"
+      }
+    },
+    "node": {
+      "status": 404,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"error\":{\"codigo\":\"NO_ENCONTRADO\",\"mensaje\":\"No se pudo encontrar a la persona.\"}}"
+      }
+    }
+  },
+  {
+    "caso": "C11",
+    "contrato": "errores_recurso",
+    "php": {
+      "status": 404,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"descripcion\":\"No se pudo encontrar el recurso en el servidor\",\"error\":404,\"mensaje\":\"404 Not Found\"}"
+      }
+    },
+    "node": {
+      "status": 404,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"error\":{\"codigo\":\"NO_ENCONTRADO\",\"mensaje\":\"No se pudo encontrar a la persona.\"}}"
+      }
+    }
+  },
+  {
+    "caso": "C12",
+    "contrato": "serializacion_recurso",
+    "php": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": "0",
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "[]"
+      }
+    },
+    "node": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": "0",
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "[]"
+      }
+    }
+  },
+  {
+    "caso": "C13",
+    "contrato": "serializacion_recurso",
+    "php": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "[{\"dia_semana\":0,\"hora_fin\":19,\"hora_inicio\":17,\"juego\":1},{\"dia_semana\":1,\"hora_fin\":19,\"hora_inicio\":17,\"juego\":2},{\"dia_semana\":1,\"hora_fin\":19,\"hora_inicio\":17,\"juego\":6},{\"dia_semana\":1,\"hora_fin\":19,\"hora_inicio\":17,\"juego\":8}]"
+      }
+    },
+    "node": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "[]"
+      }
+    }
+  },
+  {
+    "caso": "C14",
+    "contrato": "escritura",
+    "php": {
+      "status": 201,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"id\":\"3\"}"
+      }
+    },
+    "node": {
+      "status": 201,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"id\":\"<ID>\"}"
+      }
+    }
+  },
+  {
+    "caso": "C15",
+    "contrato": "escritura",
+    "php": {
+      "status": 400,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"descripcion\":\"Error en la validación del recurso\",\"detalle\":{\"fecha_nacimiento\":[\"El campo 'fecha_nacimiento' debe ser una fecha. Se recibió '2001-02-30'. Parámetros:  (\\n  'format' => 'Y-m-d',\\n)\"],\"nombre\":[\"El campo 'nombre' es obligatoio.\"]},\"error\":400,\"mensaje\":\"400 Bad Request\"}"
+      }
+    },
+    "node": {
+      "status": 400,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"error\":{\"codigo\":\"VALIDACION\",\"detalles\":[{\"campo\":\"nombre\",\"regla\":\"LONGITUD\"},{\"campo\":\"fecha_nacimiento\",\"regla\":\"FECHA_YMD\"}],\"mensaje\":\"Datos de persona invalidos.\"}}"
+      }
+    }
+  },
+  {
+    "caso": "C16",
+    "contrato": "escritura",
+    "php": {
+      "status": 400,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"descripcion\":\"Error en la validación del recurso\",\"detalle\":{\"campos_no_permitidos\":[\"Se encontraron campos no permitidos: campo_no_declarado.\"]},\"error\":400,\"mensaje\":\"400 Bad Request\"}"
+      }
+    },
+    "node": {
+      "status": 400,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"error\":{\"codigo\":\"VALIDACION\",\"detalles\":[{\"campo\":\"campo_no_declarado\",\"regla\":\"CAMPO_DESCONOCIDO\"}],\"mensaje\":\"Datos de persona invalidos.\"}}"
+      }
+    }
+  },
+  {
+    "caso": "C17",
+    "contrato": "escritura",
+    "php": {
+      "status": 400,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"descripcion\":\"No se pudo decodificar el mensaje '{\\\"nombre\\\":'\",\"error\":400,\"mensaje\":\"400 Bad Request\"}"
+      }
+    },
+    "node": {
+      "status": 400,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"error\":{\"codigo\":\"VALIDACION\",\"mensaje\":\"El cuerpo no es JSON valido.\"}}"
+      }
+    }
+  },
+  {
+    "caso": "C18",
+    "contrato": "serializacion_recurso",
+    "php": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"fecha_nacimiento\":\"1999-01-02\",\"id\":\"<ID>\",\"nombre\":\"SintetiUno\"}"
+      }
+    },
+    "node": {
+      "status": 200,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"fecha_nacimiento\":\"1999-01-02\",\"id\":\"<ID>\",\"nombre\":\"SintetiUno\"}"
+      }
+    }
+  },
+  {
+    "caso": "C19",
+    "contrato": "escritura",
+    "php": {
+      "status": 204,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "\"\""
+      }
+    },
+    "node": {
+      "status": 204,
+      "headers": {
+        "content-type(media)": null,
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "vacio",
+        "value": ""
+      }
+    }
+  },
+  {
+    "caso": "C20",
+    "contrato": "escritura",
+    "php": {
+      "status": 400,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"descripcion\":\"Error en la validación del recurso\",\"detalle\":{\"campos_no_permitidos\":[\"Se encontraron campos no permitidos: campo_no_declarado.\"]},\"error\":400,\"mensaje\":\"400 Bad Request\"}"
+      }
+    },
+    "node": {
+      "status": 400,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"error\":{\"codigo\":\"VALIDACION\",\"detalles\":[{\"campo\":\"campo_no_declarado\",\"regla\":\"CAMPO_DESCONOCIDO\"}],\"mensaje\":\"Datos de persona invalidos.\"}}"
+      }
+    }
+  },
+  {
+    "caso": "C21",
+    "contrato": "errores_recurso",
+    "php": {
+      "status": 404,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"descripcion\":\"No se pudo encontrar el recurso en el servidor\",\"error\":404,\"mensaje\":\"404 Not Found\"}"
+      }
+    },
+    "node": {
+      "status": 404,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"error\":{\"codigo\":\"NO_ENCONTRADO\",\"mensaje\":\"No se pudo encontrar a la persona.\"}}"
+      }
+    }
+  },
+  {
+    "caso": "C22",
+    "contrato": "escritura",
+    "php": {
+      "status": 204,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "\"\""
+      }
+    },
+    "node": {
+      "status": 204,
+      "headers": {
+        "content-type(media)": null,
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "vacio",
+        "value": ""
+      }
+    }
+  },
+  {
+    "caso": "C23",
+    "contrato": "errores_recurso",
+    "php": {
+      "status": 404,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"descripcion\":\"No se pudo encontrar el recurso en el servidor\",\"error\":404,\"mensaje\":\"404 Not Found\"}"
+      }
+    },
+    "node": {
+      "status": 404,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"error\":{\"codigo\":\"NO_ENCONTRADO\",\"mensaje\":\"No se pudo encontrar a la persona.\"}}"
+      }
+    }
+  },
+  {
+    "caso": "C24",
+    "contrato": "errores_recurso",
+    "php": {
+      "status": 404,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"descripcion\":\"No se pudo encontrar el recurso en el servidor\",\"error\":404,\"mensaje\":\"404 Not Found\"}"
+      }
+    },
+    "node": {
+      "status": 404,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"error\":{\"codigo\":\"NO_ENCONTRADO\",\"mensaje\":\"No se pudo encontrar a la persona.\"}}"
+      }
+    }
+  },
+  {
+    "caso": "C25",
+    "contrato": "errores_ruta",
+    "php": {
+      "status": 500,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"descripcion\":\"Error Interno en el servidor: No se encuentra el metodo get_zzz_list en la clase /app/proyectos/toba_referencia/php/rest/personas/recurso_personas.php. ¿Ruta mal formada?\",\"error\":500,\"mensaje\":\"500 Internal Server Error\"}"
+      }
+    },
+    "node": {
+      "status": 404,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"error\":{\"codigo\":\"NO_ENCONTRADO\",\"mensaje\":\"Recurso no encontrado.\"}}"
+      }
+    }
+  },
+  {
+    "caso": "C26",
+    "contrato": "errores_ruta",
+    "php": {
+      "status": 500,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": "v1.0",
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"descripcion\":\"Error Interno en el servidor: No se encuentra el metodo patch_list en la clase /app/proyectos/toba_referencia/php/rest/personas/recurso_personas.php. ¿Ruta mal formada?\",\"error\":500,\"mensaje\":\"500 Internal Server Error\"}"
+      }
+    },
+    "node": {
+      "status": 405,
+      "headers": {
+        "content-type(media)": "application/json",
+        "cantidad-registros": null,
+        "www-authenticate(presente)": false,
+        "api-version": null,
+        "lineas_cabecera_malformadas": 0
+      },
+      "body": {
+        "kind": "json",
+        "value": "{\"error\":{\"codigo\":\"METODO_NO_PERMITIDO\",\"mensaje\":\"Metodo no permitido para este recurso.\"}}"
+      }
+    }
+  }
+]

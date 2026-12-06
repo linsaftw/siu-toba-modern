@@ -1,0 +1,11 @@
+HTTP/1.1 200 OK
+Cantidad-Registros: 1
+Content-Type: application/json; charset=utf-8
+Date: Sat, 05 Dec 2026 12:59:47 GMT
+Connection: close
+Transfer-Encoding: chunked
+
+3d
+[{"id":1,"nombre":"Horacio","fecha_nacimiento":"2000-03-03"}]
+0
+

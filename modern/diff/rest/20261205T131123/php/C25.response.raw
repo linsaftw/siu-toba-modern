@@ -1,0 +1,13 @@
+HTTP/1.1 500 Internal Server Error
+Host: 127.0.0.1:18080
+Date: Sat, 05 Dec 2026 13:12:19 GMT
+Connection: close
+X-Powered-By: PHP/8.3.37
+Content-Type: application/json
+API-Version: v1.0
+
+{
+    "error": 500,
+    "mensaje": "500 Internal Server Error",
+    "descripcion": "Error Interno en el servidor: No se encuentra el metodo get_zzz_list en la clase \/app\/proyectos\/toba_referencia\/php\/rest\/personas\/recurso_personas.php. \u00bfRuta mal formada?"
+}
