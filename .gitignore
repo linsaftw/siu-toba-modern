@@ -33,3 +33,6 @@ proyectos/toba_referencia/metadatos_compilados/
 build/
 .phpdoc
 .php_cs.cache
+
+.artifacts/
+modern/diff/out/
