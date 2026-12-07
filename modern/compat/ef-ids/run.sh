@@ -6,7 +6,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 FORK="$(cd "$HERE/../../.." && pwd)"
 PHP_IMAGE="${PHP_IMAGE:-php:8.3-cli@sha256:a59cecda6bd7ba9b117d3f1047963fdd6e04f8a87012401831ef3caf44324f9a}"
-WT_343="${TOBA_343_ROOT:-$FORK/../siu-toba-worktrees/v3.4.3}"
+WT_343="${TOBA_343_ROOT:-$FORK/../v3.4.3}"
 mkdir -p "$FORK/.artifacts"
 
 run_one() {  # run_one <etiqueta> <raiz-toba>

@@ -14,7 +14,7 @@ rm -f "$OUT/SUMMARY.txt"
 case "$TAG" in
   3.5.2) SRC="$ROOT" ;;
   3.4.3)
-    SRC="$(cd "$ROOT/.." && pwd)/siu-toba-worktrees/v3.4.3"
+    SRC="$(cd "$ROOT/../.." && pwd)/.worktrees/v3.4.3"
     [ -d "$SRC" ] || git -C "$ROOT" worktree add --detach "$SRC" v3.4.3 || exit 2
     ;;
   *) echo "tag no soportado: $TAG"; exit 2 ;;
