@@ -1,6 +1,6 @@
 # Paridad verificada: SIU-Toba baseline vs candidato
 
-Fecha: 2026-12-03. Baseline: `6219e6127` (v3.5.2 + compat) y v3.4.3 (`e7efa797e`, con parche de compat sin commit). Candidato: `modernization/integration` = `2b2113442` (HEAD del worktree `siu-toba-wt-integration`, 2026-12-04; el valor anterior `191fb6547` queda obsoleto).
+Fecha: 2026-12-03. Baseline: `6219e6127` (v3.5.2 + compat) y v3.4.3 (`e7efa797e`, con parche de compat sin commit). Candidato: `modernization/integration` = `2b2113442` (HEAD del worktree `SIU/modern/.worktrees/integration`, 2026-12-04; el valor anterior `191fb6547` queda obsoleto).
 
 ## 0. Resumen vigente (2026-12-04, iteracion 4: recalculo)
 
@@ -98,7 +98,7 @@ Verificados (sin cambios en esta seccion; ver 3.2): endpoints web 13 y comandos 
 
 ### 3.2 Diferencial CLI ampliado (2026-12-04)
 
-- Corrida: `modern/diff/cli/run.sh` sobre el worktree `siu-toba-wt-integration` (rama `modernization/integration`, candidato con cambios sin commitear de esa sesion) contra `v3.5.2` (`git archive`). Imagen: `siu-toba-php83:local`. Bajo `.artifacts/heavy.lock`.
+- Corrida: `modern/diff/cli/run.sh` sobre el worktree `SIU/modern/.worktrees/integration` (rama `modernization/integration`, candidato con cambios sin commitear de esa sesion) contra `v3.5.2` (`git archive`). Imagen: `siu-toba-php83:local`. Bajo `.artifacts/heavy.lock`.
 - Artefactos: `.artifacts/cli-20261204T021219/` del worktree de integracion.
 - Casos: 47 (38 en `cases.tsv` antes de esta entrega, mas 9 nuevos). Resultado: 47 iguales, 0 distintos, exit 0 en ambos lados, 0 casos vacuos (sin "No se encuentra la carpeta de Toba").
 - Divergencias intencionales: ninguna en la CLI. Las dos divergencias intencionales (404 en REST) estan en REST, no en la CLI, y no se ejecutaron en esta corrida (ver 3.3).
@@ -185,8 +185,8 @@ Artefactos: `.artifacts/phpunit/20261204042047-1520874/` (`out-<lado>/phpunit.tx
 
 ### 3.5 Fingerprint SQL/esquema, baseline v3.5.2 vs candidato (2026-12-04)
 
-- Script: `modern/diff/sql/run.sh` (versionado en este commit). Corrida final `20261204042531-1566104`, salida `.artifacts/sqldiff/20261204042531-1566104/` del worktree `siu-toba-wt-integration` (`RESULTADOS.txt`, `diff-A.txt`, `diff-B.txt`).
-- Lados: baseline `v3.5.2` (`acb20a865`) y candidato `HEAD` del worktree `siu-toba-wt-integration` (`50376ffc4`, rama `modernization/integration`). No es el HEAD de este repo (`d55c05530`, `modernization/harness-compat`). `composer.lock` identico en ambos (sha256). Sin cambios en `php/modelo/ddl` entre `v3.5.2` y el candidato.
+- Script: `modern/diff/sql/run.sh` (versionado en este commit). Corrida final `20261204042531-1566104`, salida `.artifacts/sqldiff/20261204042531-1566104/` del worktree `SIU/modern/.worktrees/integration` (`RESULTADOS.txt`, `diff-A.txt`, `diff-B.txt`).
+- Lados: baseline `v3.5.2` (`acb20a865`) y candidato `HEAD` del worktree `SIU/modern/.worktrees/integration` (`50376ffc4`, rama `modernization/integration`). No es el HEAD de este repo (`d55c05530`, `modernization/harness-compat`). `composer.lock` identico en ambos (sha256). Sin cambios en `php/modelo/ddl` entre `v3.5.2` y el candidato.
 - Postgres 18 propio `toba-sqldiff-pg-20261204042531-1566104` en `127.0.0.1:7742`, borrado al salir (trap). Imagen PHP del instalador: `siu-toba-baseline:3.5.2`. Bajo `.artifacts/heavy.lock` (`flock -w 1800`).
 - Fingerprint por seccion: `pg_dump -s` normalizado (sin cabeceras de fecha ni `\restrict`), conteo y md5 de filas por tabla, secuencias, relacl, indices y constraints.
 - Normalizacion (no oculta datos): se excluyen del md5 de filas las columnas `timestamp` (`creacion`, `validez`: `DEFAULT current_timestamp` / `now()`) y `apex_usuario.clave` (hash `toba_hash` con sal de `random_bytes(16)`, distinta en cada instalacion por diseno). Las columnas excluidas se listan en el fingerprint (`# columnas excluidas del md5`) y se comparan sus nombres.
@@ -251,9 +251,9 @@ Antes (corte 3.4): 132 simbolos verificados sobre 43046 (0.307%); 132 / 19214 si
 
 #### 3.7.1 ABI: corpus de 3501 casos (`modern/diff/abi/run.sh`, `cases_full.tsv`)
 
-- Candidato `a2ca592b7` (HEAD de `siu-toba-wt-integration`, rama `modernization/integration`); baseline `v3.5.2` = `acb20a865`. Sonda `abi_probe.php` con `classmap.sh` (arbol propio y `vendor/` del lock). Imagen `siu-toba-php83:local`, `--network none`, raiz en solo lectura, bajo `flock .artifacts/heavy.lock`.
+- Candidato `a2ca592b7` (HEAD de `SIU/modern/.worktrees/integration`, rama `modernization/integration`); baseline `v3.5.2` = `acb20a865`. Sonda `abi_probe.php` con `classmap.sh` (arbol propio y `vendor/` del lock). Imagen `siu-toba-php83:local`, `--network none`, raiz en solo lectura, bajo `flock .artifacts/heavy.lock`.
 - Alcance del corpus: `php/nucleo` 212 archivos, `php/lib` 48, `php/modelo` 202, `php/3ros` 155, `vendor/` 2884. Total 3501.
-- Ejecucion en 12 tandas de 300 casos (la ultima 201) para no pasar el limite de 590 s. Corridas validas en `siu-toba-wt-integration/.artifacts/abi/`: `20261204102158-322494`, `…103317-578640`, `…103644-653171`, `…104007-728477`, `…104304-799429`, `…104554-869819`, `…104834-936320`, `…105056-999012`, `…105405-1068460`, `…105722-1139498`, `…105957-1205420`, `…110306-1274261`. Las corridas `…102444`, `…102734`, `…103024` quedaron incompletas (timeout 170 s de la primera pasada) y no se usan.
+- Ejecucion en 12 tandas de 300 casos (la ultima 201) para no pasar el limite de 590 s. Corridas validas en `SIU/modern/.worktrees/integration/.artifacts/abi/`: `20261204102158-322494`, `…103317-578640`, `…103644-653171`, `…104007-728477`, `…104304-799429`, `…104554-869819`, `…104834-936320`, `…105056-999012`, `…105405-1068460`, `…105722-1139498`, `…105957-1205420`, `…110306-1274261`. Las corridas `…102444`, `…102734`, `…103024` quedaron incompletas (timeout 170 s de la primera pasada) y no se usan.
 - Clasificacion (`run.sh` + `diff_firmas.sh`):
 
 | Clasificacion | Casos | Nota |

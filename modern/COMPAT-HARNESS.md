@@ -1,7 +1,7 @@
 # Parche de compatibilidad PHP 8.3 del harness upstream (toba test automaticos)
 
 Rama: `modernization/harness-compat`. Parche de referencia: `.artifacts/harness-compat.patch`
-(aplicado tambien al worktree `../siu-toba-worktrees/v3.4.3` sin commit, para medir el baseline).
+(aplicado tambien al worktree `../.worktrees/v3.4.3` sin commit, para medir el baseline).
 
 ## Alcance
 

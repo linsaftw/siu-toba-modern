@@ -15,7 +15,7 @@
 set -uo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO="${REPO:-/run/media/linsaftw/SDD/GitHub/LinsaFTW/siu-toba-wt-integration}"
+REPO="${REPO:-$(cd "$here/../../../../.worktrees/integration" && pwd)}"
 TAG="${BASELINE_TAG:-v3.5.2}"
 CAND_REF="${CANDIDATE_REF:-HEAD}"
 PG_IMAGE="${PG_IMAGE:-postgres:18@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328}"

@@ -6,7 +6,7 @@
 # Pesado: flock sobre <REPO>/.artifacts/heavy.lock. Contenedor sin red, raiz en solo lectura.
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO="${REPO:-/run/media/linsaftw/SDD/GitHub/LinsaFTW/siu-toba-wt-integration}"
+REPO="${REPO:-$(cd "$here/../../../../.worktrees/integration" && pwd)}"
 TAG="${BASELINE_TAG:-v3.5.2}"
 CAND_REF="${CANDIDATE_REF:-HEAD}"
 IMG="${DIFF_PHP_IMAGE:-siu-toba-php83:local}"
